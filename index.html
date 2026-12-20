@@ -783,7 +783,7 @@
             division1: { cover: "", concept: "", environment: "" },
             watchdogs: { cover: "", concept: "", environment: "" },
             ghostrecon: { cover: "", concept: "", environment: "" },
-            projectfantasy: { cover: "https://cms.ioi.dk/media/brzbqly2/ioi_exploration_concept_clean_l.jpg?format=webp&width=1920&quality=78&hmac=eab880721fccfdb7b3d39d638b800ab62e5c4603011e6e47d2ad990e4a167896", concept: "", environment: "" }
+            projectfantasy: { cover: "https://cms.ioi.dk/media/brzbqly2/ioi_exploration_concept_clean_l.jpg?format=webp&width=1920&quality=78&hmac=eab880721fccfdb7b3d39d638b800ab62e5c4603011e6e47d2ad990e4a167896", concept: null, environment: null }
         };
 
         /* =========================================================================
@@ -1439,8 +1439,14 @@
                 { key: 'concept', label: 'Concept Art' },
                 { key: 'environment', label: 'Environment' },
                 { key: 'environment2', label: 'Environment' }
-            ].filter(slot => slot.key !== 'environment2' || (PROJECT_ARTWORK[currentModalProject.id] || {}).environment2);
+            ].filter(slot => {
+                const art = PROJECT_ARTWORK[currentModalProject.id] || {};
+                if (art[slot.key] === null) return false;          // null = hidden (e.g. NDA)
+                if (slot.key === 'environment2') return !!art.environment2;
+                return true;
+            });
             modalThumbs.style.gridTemplateColumns = `repeat(${slots.length}, minmax(0, 1fr))`;
+            modalThumbs.style.display = slots.length > 1 ? '' : 'none';
             modalMainImg.src = getSlotImage(currentModalProject.id, currentModalSubKey);
             modalThumbs.innerHTML = '';
 

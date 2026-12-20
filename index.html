@@ -723,7 +723,7 @@
             <div class="p-5 sm:p-7 space-y-6">
                 <!-- Main Gallery Image -->
                 <div class="img-frame relative aspect-[16/9] w-full overflow-hidden bg-surface-alt">
-                    <img id="modal-main-img" alt="Project artwork" class="w-full h-full object-cover">
+                    <img id="modal-main-img" alt="Project artwork" class="w-full h-full object-contain bg-black">
                 </div>
 
                 <!-- Multi-image Thumbnail Strip -->
@@ -1471,7 +1471,6 @@
             modalThumbs.style.gridTemplateColumns = `repeat(${imgs.length}, minmax(0, 1fr))`;
             const show = (i) => {
                 modalMainImg.src = imgs[i];
-                modalMainImg.style.objectPosition = 'center';
                 [...modalThumbs.children].forEach((b, j) => {
                     b.className = `cursor-pointer border ${i === j ? 'border-[#FACC15]' : 'border-[var(--border)]'} bg-canvas overflow-hidden`;
                 });
@@ -1526,7 +1525,6 @@
             modalThumbs.style.gridTemplateColumns = `repeat(${slots.length}, minmax(0, 1fr))`;
             modalThumbs.style.display = slots.length > 1 ? '' : 'none';
             modalMainImg.src = getSlotImage(currentModalProject.id, currentModalSubKey);
-            modalMainImg.style.objectPosition = getSlotPos(currentModalProject.id, currentModalSubKey);
             modalThumbs.innerHTML = '';
 
             slots.forEach(slot => {

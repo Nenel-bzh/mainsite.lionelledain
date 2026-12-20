@@ -789,7 +789,7 @@
             wony: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShViaein_sn3OilhFtMCAAAETbINFqVG9tmSFDtsoJ2A&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6_pfiNNJ-YLSpLf6EaXwlrmijfp61fwAOgKnWnPxOvA&s=10", environment: "https://kotaku.com/app/uploads/2020/02/j1zyfiodtifckuwroubc-1200x675.jpg" },
             division1: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKHI-0_drNVH6zhDGeTGm_rxx_uq5hHXVYvbehzgNYPw&s=10", concept: "https://www.engadget.com/engadget/2014-03-17-ubisoft-massive-releases-new-concept-art-for-the-division/The-Division-Concept-Art-Hub-l.jpg", environment: "https://gamesbeat.com/wp-content/uploads/2025/05/TD_screen_covergameplay_e3_140609_4pmPST_1402343526-2.jpg" },
             watchdogs: { cover: "", concept: "", environment: "" },
-            ghostrecon: { cover: "", concept: "", environment: "" },
+            ghostrecon: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYolJBsSFJjDjnIrOyEzGCG-olQXeB-64Pl352rSPmHg&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS85UNR4x3DH1BUaypZSZFRKM73SRs8brjOXu8zH46Tw&s=10", environment: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS181llexQDCWqLbVOjEdF2wJCQBN3gH9PCTsvFIN1HNg&s=10", labels: { environment: "Concept Art" } },
             projectfantasy: { cover: "https://cms.ioi.dk/media/brzbqly2/ioi_exploration_concept_clean_l.jpg?format=webp&width=1920&quality=78&hmac=eab880721fccfdb7b3d39d638b800ab62e5c4603011e6e47d2ad990e4a167896", concept: null, environment: null }
         };
 
@@ -1517,6 +1517,8 @@
                 if (slot.key === 'environment2') return !!art.environment2;
                 return true;
             });
+            const customLabels = (PROJECT_ARTWORK[currentModalProject.id] || {}).labels || {};
+            slots.forEach(slot => { if (customLabels[slot.key]) slot.label = customLabels[slot.key]; });
             modalThumbs.style.gridTemplateColumns = `repeat(${slots.length}, minmax(0, 1fr))`;
             modalThumbs.style.display = slots.length > 1 ? '' : 'none';
             modalMainImg.src = getSlotImage(currentModalProject.id, currentModalSubKey);

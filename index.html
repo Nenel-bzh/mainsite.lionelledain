@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lionel Le Dain — VP of Production</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Typography: Inter, Space Grotesk, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        accent: '#FACC15',
+                        'accent-ink': '#0E0E0E'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           THEME TOKENS — DARK (MATTE CHARCOAL) & LIGHT (LIGHT GREY)
+           ========================================================= */
+        :root,
+        [data-theme="dark"] {
+            --bg: #0E0E0E;
+            --surface: #161616;
+            --surface-alt: #1C1C1C;
+            --border: #262626;
+            --border-strong: #3A3A3A;
+            --text: #F0F0EC;
+            --text-muted: #9A9A94;
+            --accent: #FACC15;
+            --accent-text: #FACC15;
+            --accent-ink: #0E0E0E;
+        }
+
+        [data-theme="light"] {
+            --bg: #E4E4E0;
+            --surface: #EFEFEB;
+            --surface-alt: #DADAD4;
+            --border: #C9C9C3;
+            --border-strong: #A3A39C;
+            --text: #141414;
+            --text-muted: #52524E;
+            --accent: #FACC15;
+            --accent-text: #A16207;
+            --accent-ink: #141414;
+        }
+
+        html, body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .bg-canvas { background-color: var(--bg); }
+        .bg-surface { background-color: var(--surface); }
+        .bg-surface-alt { background-color: var(--surface-alt); }
+        .border-hairline { border-color: var(--border); }
+        .border-strong { border-color: var(--border-strong); }
+        .text-ink { color: var(--text); }
+        .text-muted { color: var(--text-muted); }
+        .text-accent-hi { color: var(--accent-text); }
+        .bg-accent { background-color: var(--accent); color: var(--accent-ink); }
+
+        /* Crisp editorial rules */
+        .rule { border: 1px solid var(--border); }
+        .rule-t { border-top: 1px solid var(--border); }
+        .rule-b { border-bottom: 1px solid var(--border); }
+        .rule-l { border-left: 1px solid var(--border); }
+        .rule-r { border-right: 1px solid var(--border); }
+
+        /* Carousel Track */
+        .carousel-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        /* Sharp editorial hover states */
+        .work-card {
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .work-card:hover {
+            border-color: var(--accent);
+        }
+        .work-card:hover .card-media {
+            transform: scale(1.025);
+        }
+        .card-media {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Edit Images Mode indicator */
+        .edit-overlay {
+            display: none;
+        }
+        body.editing-images .edit-overlay {
+            display: flex;
+        }
+
+        /* Filter Tabs */
+        .filter-tab {
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .filter-tab:hover {
+            color: var(--text);
+        }
+        .filter-tab.active {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Accordion */
+        .drawer-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .drawer-body.open {
+            max-height: 900px;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#FACC15] selection:text-[#0E0E0E]">
+
+    <!-- Hidden file input used by Edit Images mode -->
+    <input type="file" id="image-file-input" accept="image/*" class="hidden">
+
+    <!-- =========================================================
+         1. TOP NAVIGATION BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-40 w-full bg-canvas rule-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Wordmark -->
+            <a href="#" class="font-display font-bold tracking-wider text-sm sm:text-base text-ink flex items-center gap-2 whitespace-nowrap">
+                <span class="w-2.5 h-2.5 bg-accent inline-block shrink-0"></span>
+                <span>LIONEL LE DAIN</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-muted">
+                <a href="#work" class="hover:text-ink transition-colors">Work</a>
+                <a href="#career" class="hover:text-ink transition-colors">Career</a>
+                <a href="#teaching" class="hover:text-ink transition-colors">Teaching</a>
+                <a href="#podcast" class="hover:text-ink transition-colors">The Tolt Tales</a>
+                <a href="#devlog" class="hover:text-ink transition-colors">Devlog</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+            </nav>
+
+            <!-- Theme Toggle -->
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] rule bg-surface text-xs font-mono uppercase tracking-wider text-ink hover:border-[#FACC15] transition-colors cursor-pointer">
+                    <!-- Sun Icon (shown in dark mode to switch to light) -->
+                    <svg id="theme-icon-sun" class="w-3.5 h-3.5 text-[#FACC15]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode to switch to dark) -->
+                    <svg id="theme-icon-moon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                    <span id="theme-label">Light</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             2. HERO SECTION (ASYMMETRIC EDITORIAL SPLIT)
+             ========================================================= -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <!-- Left Column: Identity, Bio, Quote & Actions -->
+                <div class="lg:col-span-8">
+                    <div class="font-mono text-xs uppercase tracking-widest text-muted mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span>VP of Production</span>
+                        <span class="text-accent-hi">/</span>
+                        <span>Creative Network, Ubisoft</span>
+                        <span class="text-accent-hi">/</span>
+                        <span>Malmö &amp; Döjesbro, Sweden</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.02] tracking-tight text-ink mb-6">
+                        Lionel Le Dain
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ink/90 leading-relaxed max-w-2xl mb-5">
+                        Over 18 years in AAA game production across France, the UK, and Sweden. Formerly Executive Producer at IO Interactive and Senior Producer at Massive Entertainment on <em>Star Wars Outlaws</em> and <em>The Division</em> franchise.
+                    </p>
+
+                    <blockquote class="pl-4 border-l-2 border-[#FACC15] my-7 max-w-2xl">
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            I consider my job the oil on the engine. One of my producers once put it plainly: &ldquo;you are the voice in Luke Skywalker&rsquo;s head that helped him become the hero&hellip; tough shit if you wanted to be the hero.&rdquo;
+                        </p>
+                    </blockquote>
+
+                    <!-- Primary Action Links -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity">
+                            Selected Work &darr;
+                        </a>
+                        <a href="https://www.linkedin.com/in/lledain" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] rule bg-surface font-mono text-xs uppercase tracking-wider text-ink hover:border-[#FACC15] transition-colors">
+                            LinkedIn &nearr;
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] rule bg-canvas font-mono text-xs uppercase tracking-wider text-muted hover:text-ink hover:border-[#FACC15] transition-colors">
+                            Contact
+                        </a>
+                    </div>
+
+                    <!-- Concise Metadata Strip -->
+                    <div class="mt-10 pt-6 rule-t grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-muted">Experience</div>
+                            <div class="text-lg font-semibold text-ink mt-1">18+ Years</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-muted">Countries</div>
+                            <div class="text-lg font-semibold text-ink mt-1">FR / UK / SE</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-muted">Shipped &amp; Active</div>
+                            <div class="text-lg font-semibold text-ink mt-1">14 Credits</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-muted">Lecturing</div>
+                            <div class="text-lg font-semibold text-ink mt-1">2012&ndash;Present</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Crisp Portrait Frame (Click/Swap supported) -->
+                <div class="lg:col-span-4 w-full max-w-sm lg:max-w-none">
+                    <div class="rule bg-surface p-2 rounded-[2px]">
+                        <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-alt">
+                            <img id="hero-portrait-img" alt="Lionel Le Dain portrait" class="w-full h-full object-cover">
+                            <!-- Overlay for Edit Images Mode -->
+                            <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4 text-center">
+                                <button type="button" data-edit-slot="hero_portrait" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
+                                    Upload Portrait
+                                </button>
+                                <button type="button" data-url-slot="hero_portrait" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
+                                    Paste URL
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-muted">
+                            <span>PORTRAIT / 2026</span>
+                            <button type="button" id="quick-portrait-swap" class="text-accent-hi hover:underline cursor-pointer">Swap photo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. AUTO-ADVANCING PROJECT CAROUSEL (DIRECTLY UNDER HERO)
+             ========================================================= -->
+        <section id="featured" class="w-full rule-t rule-b bg-surface">
+            <div id="carousel-viewport" class="relative w-full overflow-hidden focus:outline-none" tabindex="0" aria-label="Featured projects showcase carousel">
+                <div id="carousel-track" class="carousel-track">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Slim Horizontal Carousel Controls -->
+            <div class="w-full bg-canvas rule-t">
+                <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+                    <button id="carousel-prev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-full rule bg-surface text-ink flex items-center justify-center hover:border-[#FACC15] transition-colors cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1 max-w-md justify-center">
+                        <div id="carousel-progress" class="flex items-center gap-1.5 flex-1 max-w-[260px]">
+                            <!-- Linear progress segments via JS -->
+                        </div>
+                        <button id="carousel-toggle" type="button" aria-label="Pause carousel" class="w-8 h-8 rounded-[2px] rule bg-surface text-ink flex items-center justify-center hover:border-[#FACC15] transition-colors cursor-pointer shrink-0">
+                            <svg id="carousel-icon-pause" class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                <rect x="6" y="4" width="4" height="16"/>
+                                <rect x="14" y="4" width="4" height="16"/>
+                            </svg>
+                            <svg id="carousel-icon-play" class="w-3 h-3 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 4v16l13-8L7 4z"/>
+                            </svg>
+                        </button>
+                        <span id="carousel-counter" class="hidden sm:inline font-mono text-xs text-muted w-10 text-right">01/05</span>
+                    </div>
+
+                    <button id="carousel-next" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full rule bg-surface text-ink flex items-center justify-center hover:border-[#FACC15] transition-colors cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. SELECTED GAMES & PROJECTS GRID ("WORK")
+             ========================================================= -->
+        <section id="work" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 rule-b mb-8">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-1.5">Selected Work</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">Shipped Games &amp; Projects</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- Subtle Edit Images Mode Toggle -->
+                    <button id="toggle-edit-images" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] rule bg-surface font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink hover:border-[#FACC15] transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span id="edit-images-label">Edit Images</span>
+                    </button>
+
+                    <!-- Reset Custom Images (hidden unless editing) -->
+                    <button id="reset-images-btn" type="button" class="hidden px-3 py-1.5 rounded-[2px] rule bg-canvas font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink cursor-pointer">
+                        Reset Art
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-6 mb-8 rule-b" id="filter-tabs">
+                <button type="button" data-filter="all" class="filter-tab active pb-3 font-mono text-xs uppercase tracking-wider cursor-pointer">All (7)</button>
+                <button type="button" data-filter="aaa" class="filter-tab pb-3 font-mono text-xs uppercase tracking-wider cursor-pointer">Shipped AAA (4)</button>
+                <button type="button" data-filter="expansion" class="filter-tab pb-3 font-mono text-xs uppercase tracking-wider cursor-pointer">Expansions (1)</button>
+                <button type="button" data-filter="executive" class="filter-tab pb-3 font-mono text-xs uppercase tracking-wider cursor-pointer">Executive / Unshipped (1)</button>
+            </div>
+
+            <!-- Project Grid (Every card has a prominent 16:10 artwork frame) -->
+            <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- =========================================================
+                 5. EARLIER CREDITS DRAWER
+                 ========================================================= -->
+            <div class="mt-10 rule bg-surface rounded-[2px]">
+                <button id="archive-toggle" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-surface-alt transition-colors cursor-pointer">
+                    <span class="font-mono text-xs uppercase tracking-wider text-ink">Earlier Credits &amp; Prototypes (7 Titles, 2008&ndash;2012)</span>
+                    <span id="archive-symbol" class="font-mono text-sm text-accent-hi">+</span>
+                </button>
+                <div id="archive-body" class="drawer-body">
+                    <div class="rule-t overflow-x-auto">
+                        <table class="w-full text-left border-collapse font-mono text-xs">
+                            <thead>
+                                <tr class="rule-b text-muted uppercase tracking-wider">
+                                    <th class="py-3 px-5 font-medium">Title</th>
+                                    <th class="py-3 px-4 font-medium">Year</th>
+                                    <th class="py-3 px-4 font-medium">Role</th>
+                                    <th class="py-3 px-4 font-medium">Studio / Publisher</th>
+                                    <th class="py-3 px-5 font-medium text-right">Status / Score</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[var(--border)]">
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Just Dance 4</td>
+                                    <td class="py-3 px-4 text-muted">2012</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer (Online)</td>
+                                    <td class="py-3 px-4 text-muted">Ubisoft Paris / Reflections</td>
+                                    <td class="py-3 px-5 text-right text-accent-hi">79/100</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Brooklyn Stories</td>
+                                    <td class="py-3 px-4 text-muted">2010&ndash;2011</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer</td>
+                                    <td class="py-3 px-4 text-muted">Lexis Numérique / Namco Bandai</td>
+                                    <td class="py-3 px-5 text-right text-muted">Canceled (VS)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Ghost Recon</td>
+                                    <td class="py-3 px-4 text-muted">2009&ndash;2010</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer / Scrum Master</td>
+                                    <td class="py-3 px-4 text-muted">Ubisoft Paris</td>
+                                    <td class="py-3 px-5 text-right text-muted">Pre-Prod</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">I Am Alive (Prototype)</td>
+                                    <td class="py-3 px-4 text-muted">2008&ndash;2009</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer</td>
+                                    <td class="py-3 px-4 text-muted">Darkworks / Ubisoft</td>
+                                    <td class="py-3 px-5 text-right text-muted">Prototype</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Petz Rescue Ocean Patrol</td>
+                                    <td class="py-3 px-4 text-muted">2009</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
+                                    <td class="py-3 px-4 text-muted">Magic Pockets / Ubisoft (DS)</td>
+                                    <td class="py-3 px-5 text-right text-accent-hi">79%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Babysitting Party</td>
+                                    <td class="py-3 px-4 text-muted">2009</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
+                                    <td class="py-3 px-4 text-muted">Visual Impact / Ubisoft (Wii)</td>
+                                    <td class="py-3 px-5 text-right text-accent-hi">70%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Jake / Tim Power</td>
+                                    <td class="py-3 px-4 text-muted">2009</td>
+                                    <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
+                                    <td class="py-3 px-4 text-muted">Magic Pockets / Ubisoft (DS)</td>
+                                    <td class="py-3 px-5 text-right text-accent-hi">70%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. CAREER TIMELINE & TEACHING (CLEAN TWO-COLUMN LEDGER)
+             ========================================================= -->
+        <section id="career" class="rule-t bg-surface py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    <!-- Left Column: Career Timeline -->
+                    <div class="lg:col-span-7">
+                        <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-1.5">Career Ledger</p>
+                        <h2 class="font-display font-bold text-3xl tracking-tight text-ink mb-8">Studio Experience</h2>
+
+                        <div class="rule-t">
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-accent-hi">2026&ndash;Present</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Ubisoft &mdash; VP of Production (Creative Network)</div>
+                                    <div class="text-xs text-muted mt-0.5">Malmö, Sweden</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2025&ndash;2026</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">IO Interactive &mdash; Executive Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Malmö, Sweden &middot; Project Fantasy</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2015&ndash;2025</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Massive Entertainment &mdash; Senior Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Malmö, Sweden &middot; Star Wars Outlaws, The Division 1 &amp; 2, Warlords of New York</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2012&ndash;2016</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Ubisoft Reflections &mdash; Associate Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Newcastle, UK &middot; The Division, Watch_Dogs, Just Dance 4</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2010&ndash;2011</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Lexis Numérique &mdash; Associate Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Marseille, France &middot; Brooklyn Stories (Canceled)</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2008&ndash;2012</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Ubisoft Paris &mdash; Associate Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Paris, France &middot; Ghost Recon: Future Soldier &amp; 3rd-Party Casual</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2008&ndash;2009</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Darkworks &mdash; Associate Producer</div>
+                                    <div class="text-xs text-muted mt-0.5">Paris, France &middot; I Am Alive (Pre-Production Prototype)</div>
+                                </div>
+                            </div>
+                            <div class="py-4 rule-b grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                                <div class="sm:col-span-3 font-mono text-xs text-muted">2006&ndash;2007</div>
+                                <div class="sm:col-span-9">
+                                    <div class="font-display font-semibold text-base text-ink">Cyanide &mdash; Assistant Producer / Relationship Manager</div>
+                                    <div class="text-xs text-muted mt-0.5">Paris, France &middot; Loki, Pro Cycling Manager</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Teaching Footprint & Tools -->
+                    <div id="teaching" class="lg:col-span-5">
+                        <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-1.5">Academic &amp; Mentoring</p>
+                        <h2 class="font-display font-bold text-3xl tracking-tight text-ink mb-8">Teaching Footprint</h2>
+
+                        <div class="rule-t mb-10">
+                            <div class="py-4 rule-b flex items-baseline justify-between gap-4">
+                                <div>
+                                    <div class="font-display font-semibold text-base text-ink">ENJMIN</div>
+                                    <div class="text-xs text-muted mt-0.5">Angoulême, France &middot; Production Lecturer &amp; Alumnus (Master&rsquo;s 2006&ndash;2008)</div>
+                                </div>
+                                <span class="font-mono text-xs text-accent-hi whitespace-nowrap">2014&ndash;Present</span>
+                            </div>
+                            <div class="py-4 rule-b flex items-baseline justify-between gap-4">
+                                <div>
+                                    <div class="font-display font-semibold text-base text-ink">Northumbria University</div>
+                                    <div class="text-xs text-muted mt-0.5">Newcastle, UK &middot; Guest Lecturer</div>
+                                </div>
+                                <span class="font-mono text-xs text-muted whitespace-nowrap">2015&ndash;2016</span>
+                            </div>
+                            <div class="py-4 rule-b flex items-baseline justify-between gap-4">
+                                <div>
+                                    <div class="font-display font-semibold text-base text-ink">NHTV / IGAD</div>
+                                    <div class="text-xs text-muted mt-0.5">Breda, Netherlands &middot; Production Lecturer</div>
+                                </div>
+                                <span class="font-mono text-xs text-muted whitespace-nowrap">2012</span>
+                            </div>
+                        </div>
+
+                        <!-- Practical Skills & Languages -->
+                        <div class="rule bg-canvas p-5 rounded-[2px] space-y-4 font-mono text-xs">
+                            <div class="flex justify-between gap-4 rule-b pb-3">
+                                <span class="text-muted uppercase">Tools</span>
+                                <span class="text-ink text-right">Hansoft, Perforce, MS Project, Jira</span>
+                            </div>
+                            <div class="flex justify-between gap-4 rule-b pb-3">
+                                <span class="text-muted uppercase">Languages</span>
+                                <span class="text-ink text-right">French (Native), English (Full), Spanish (Basic)</span>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <span class="text-muted uppercase">Focus</span>
+                                <span class="text-ink text-right">Production Processes, Tracking, Multi-Studio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. THE TOLT TALES PODCAST
+             ========================================================= -->
+        <section id="podcast" class="rule-t bg-canvas py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Square Podcast Cover Frame -->
+                    <div class="lg:col-span-4 max-w-sm lg:max-w-none w-full">
+                        <div class="rule bg-surface p-2 rounded-[2px]">
+                            <div class="relative aspect-square w-full overflow-hidden bg-surface-alt">
+                                <img id="podcast-cover-img" alt="The Tolt Tales podcast cover" class="w-full h-full object-cover">
+                                <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4 text-center">
+                                    <button type="button" data-edit-slot="podcast_cover" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
+                                        Upload Cover
+                                    </button>
+                                    <button type="button" data-url-slot="podcast_cover" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
+                                        Paste URL
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pt-2.5 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-muted">
+                                <span>25+ EPISODES</span>
+                                <span>~15,000 DOWNLOADS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Podcast Editorial Copy & Platform Links -->
+                    <div class="lg:col-span-8">
+                        <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-1.5">Off the Clock</p>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink mb-4">The Tolt Tales</h2>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl mb-6">
+                            A podcast about Icelandic horses, training, and life on a small horse farm in Skåne, Sweden, co-hosted with my partner. Running a recurring show has been a practical exercise in interviewing, editing, and staying consistent outside the games industry.
+                        </p>
+
+                        <!-- Three Episode Theme Lines -->
+                        <div class="rule-t mb-7 max-w-2xl">
+                            <div class="py-3 rule-b flex items-baseline gap-4 text-sm">
+                                <span class="font-mono text-xs text-accent-hi shrink-0">01</span>
+                                <span class="text-ink">Long-form conversations with Icelandic horse riders, breeders, and trainers.</span>
+                            </div>
+                            <div class="py-3 rule-b flex items-baseline gap-4 text-sm">
+                                <span class="font-mono text-xs text-accent-hi shrink-0">02</span>
+                                <span class="text-ink">Practical notes on horsemanship, five-gait competition, and horse care.</span>
+                            </div>
+                            <div class="py-3 rule-b flex items-baseline gap-4 text-sm">
+                                <span class="font-mono text-xs text-accent-hi shrink-0">03</span>
+                                <span class="text-ink">Honest dispatches from building and running a farm in southern Sweden.</span>
+                            </div>
+                        </div>
+
+                        <!-- Direct Platform Links -->
+                        <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
+                            <a href="#" class="px-4 py-2.5 rounded-[2px] bg-accent font-semibold hover:opacity-90 transition-opacity">Spotify &nearr;</a>
+                            <a href="#" class="px-4 py-2.5 rounded-[2px] rule bg-surface text-ink hover:border-[#FACC15] transition-colors">Apple Podcasts &nearr;</a>
+                            <a href="#" class="px-4 py-2.5 rounded-[2px] rule bg-surface text-ink hover:border-[#FACC15] transition-colors">Buzzsprout &nearr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. DEVLOG SECTION (devlog.lionelledain.com)
+             ========================================================= -->
+        <section id="devlog" class="rule-t bg-surface py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Editorial Copy & CTA -->
+                    <div class="lg:col-span-7">
+                        <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-1.5">05 / Devlog</p>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink mb-4">Notes from the build</h2>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl mb-6">
+                            A running log of ongoing production experiments, tracking tools, prototypes, and lessons learned while building outside the usual studio cycle—documented openly as they evolve.
+                        </p>
+
+                        <!-- Entry Focus Ledger -->
+                        <div class="rule-t mb-7 max-w-2xl">
+                            <div class="py-3 rule-b flex items-baseline justify-between gap-4 text-sm">
+                                <div class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs text-accent-hi shrink-0">01</span>
+                                    <span class="text-ink">Production workflows, scheduling templates, and tracking notes.</span>
+                                </div>
+                                <span class="font-mono text-[11px] text-muted uppercase shrink-0 hidden sm:inline">Process</span>
+                            </div>
+                            <div class="py-3 rule-b flex items-baseline justify-between gap-4 text-sm">
+                                <div class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs text-accent-hi shrink-0">02</span>
+                                    <span class="text-ink">Hands-on prototypes and small tool experiments.</span>
+                                </div>
+                                <span class="font-mono text-[11px] text-muted uppercase shrink-0 hidden sm:inline">Tools</span>
+                            </div>
+                            <div class="py-3 rule-b flex items-baseline justify-between gap-4 text-sm">
+                                <div class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs text-accent-hi shrink-0">03</span>
+                                    <span class="text-ink">Unfiltered retrospectives on what works—and what breaks—during shipping.</span>
+                                </div>
+                                <span class="font-mono text-[11px] text-muted uppercase shrink-0 hidden sm:inline">Logs</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
+                            <a href="https://devlog.lionelledain.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-accent font-semibold hover:opacity-90 transition-opacity">
+                                Read the Devlog &nearr;
+                            </a>
+                            <span class="text-muted text-[11px]">devlog.lionelledain.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Minimalist Editorial Preview Card -->
+                    <div class="lg:col-span-5 w-full">
+                        <a href="https://devlog.lionelledain.com/" target="_blank" rel="noopener noreferrer" class="block work-card rule bg-canvas p-5 rounded-[2px]">
+                            <div class="flex items-center justify-between rule-b pb-3 mb-4 font-mono text-[11px] text-muted">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-accent inline-block"></span>
+                                    <span>DEVLOG.LIONELLEDAIN.COM</span>
+                                </span>
+                                <span class="text-accent-hi">LIVE &nearr;</span>
+                            </div>
+                            <div class="aspect-[16/9] w-full rule bg-surface-alt flex flex-col justify-between p-4 mb-4">
+                                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
+                                    <span>Field Notes &amp; Prototypes</span>
+                                    <span>2026&ndash;2028</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="h-1.5 w-3/4 bg-accent"></div>
+                                    <div class="h-1.5 w-1/2 bg-[var(--border-strong)]"></div>
+                                    <div class="h-1.5 w-5/6 bg-[var(--border-strong)]"></div>
+                                </div>
+                                <div class="font-display font-bold text-xl tracking-tight text-ink">
+                                    devlog / index
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-muted">
+                                <span>External subdomain</span>
+                                <span class="text-ink uppercase tracking-wider">Open &rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         9. FOOTER / CONTACT
+         ========================================================= -->
+    <footer id="contact" class="rule-t bg-canvas py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 rule-b">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-accent-hi mb-2">Contact</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-ink">Get in touch</h2>
+                    <p class="text-sm text-muted mt-2 max-w-md">
+                        Open to executive networking, industry panels, guest lecturing, and conversations with people building good teams.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button id="copy-email-btn" type="button" class="px-5 py-3 rounded-[2px] bg-accent font-mono text-xs font-semibold tracking-wider hover:opacity-90 transition-opacity cursor-pointer">
+                        ledain.lionel@gmail.com
+                    </button>
+                    <a href="https://www.linkedin.com/in/lledain" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-[2px] rule bg-surface font-mono text-xs uppercase tracking-wider text-ink text-center hover:border-[#FACC15] transition-colors">
+                        linkedin.com/in/lledain &nearr;
+                    </a>
+                    <a href="https://devlog.lionelledain.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-[2px] rule bg-surface font-mono text-xs uppercase tracking-wider text-ink text-center hover:border-[#FACC15] transition-colors">
+                        devlog.lionelledain.com &nearr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-xs text-muted">
+                <span>Lionel Le Dain &middot; Döjesbro / Malmö, Sweden</span>
+                <span>Updated for 2027&ndash;2028</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         PROJECT DETAIL MODAL (WITH MULTI-IMAGE GALLERY)
+         ========================================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80">
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rule bg-surface rounded-[2px]">
+            <!-- Modal Top Bar -->
+            <div class="sticky top-0 z-20 flex items-center justify-between px-5 py-3.5 bg-surface rule-b">
+                <span id="modal-eyebrow" class="font-mono text-xs uppercase tracking-wider text-accent-hi"></span>
+                <button id="modal-close" type="button" aria-label="Close modal" class="px-2.5 py-1 rule bg-canvas font-mono text-xs uppercase tracking-wider text-ink hover:border-[#FACC15] cursor-pointer">
+                    Close [ESC]
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+                <!-- Main Gallery Image -->
+                <div class="relative aspect-[16/9] w-full overflow-hidden rule bg-surface-alt">
+                    <img id="modal-main-img" alt="Project artwork" class="w-full h-full object-cover">
+                    <div class="edit-overlay absolute inset-0 bg-black/60 items-center justify-center gap-3 p-4">
+                        <button type="button" id="modal-upload-active" class="px-3.5 py-2 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
+                            Upload This Image
+                        </button>
+                        <button type="button" id="modal-url-active" class="px-3.5 py-2 rounded-[2px] border border-white/50 text-white font-mono text-xs uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
+                            Paste URL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Multi-image Thumbnail Strip -->
+                <div class="grid grid-cols-3 gap-3" id="modal-thumbs">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Title & Metadata Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2 rule-t">
+                    <div class="md:col-span-7">
+                        <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-ink mb-2"></h3>
+                        <p id="modal-description" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+                    </div>
+                    <div class="md:col-span-5 rule bg-canvas p-4 font-mono text-xs space-y-3 h-fit">
+                        <div class="flex justify-between gap-3 rule-b pb-2">
+                            <span class="text-muted uppercase">Role</span>
+                            <span id="modal-role" class="text-ink text-right"></span>
+                        </div>
+                        <div class="flex justify-between gap-3 rule-b pb-2">
+                            <span class="text-muted uppercase">Year</span>
+                            <span id="modal-year" class="text-ink text-right"></span>
+                        </div>
+                        <div class="flex justify-between gap-3 rule-b pb-2">
+                            <span class="text-muted uppercase">Score</span>
+                            <span id="modal-score" class="text-accent-hi font-semibold text-right"></span>
+                        </div>
+                        <div class="flex justify-between gap-3 rule-b pb-2">
+                            <span class="text-muted uppercase">Platforms</span>
+                            <span id="modal-platforms" class="text-ink text-right"></span>
+                        </div>
+                        <div>
+                            <div class="text-muted uppercase mb-1">Studios</div>
+                            <div id="modal-studios" class="text-ink leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         URL INPUT MODAL (FOR PASTING CUSTOM IMAGE URLs)
+         ========================================================= -->
+    <div id="url-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80">
+        <div class="w-full max-w-md rule bg-surface p-5 rounded-[2px] space-y-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-accent-hi">Paste Image URL</div>
+            <input id="url-modal-input" type="url" placeholder="https://example.com/cover.jpg" class="w-full px-3 py-2.5 rule bg-canvas text-ink font-mono text-xs focus:outline-none focus:border-[#FACC15]">
+            <div class="flex justify-end gap-2">
+                <button id="url-modal-cancel" type="button" class="px-4 py-2 rule bg-canvas font-mono text-xs uppercase text-muted hover:text-ink cursor-pointer">Cancel</button>
+                <button id="url-modal-save" type="button" class="px-4 py-2 bg-accent font-mono text-xs font-semibold uppercase cursor-pointer">Save Image</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[70] px-4 py-2.5 bg-accent font-mono text-xs font-semibold uppercase tracking-wider opacity-0 pointer-events-none transition-opacity duration-200">
+        Copied
+    </div>
+
+    <script>
+        /* =========================================================================
+           PROJECT_ARTWORK CONFIG
+           To permanently swap in real cover art, concept art, or photos in code,
+           replace any entry below with your image URL or relative path (e.g. "img/outlaws.jpg").
+           Leave empty strings ("") to use the built-in bespoke editorial SVG artwork.
+           ========================================================================= */
+        const PROJECT_ARTWORK = {
+            hero_portrait: "",
+            podcast_cover: "",
+            outlaws: { cover: "", concept: "", environment: "" },
+            division2: { cover: "", concept: "", environment: "" },
+            wony: { cover: "", concept: "", environment: "" },
+            division1: { cover: "", concept: "", environment: "" },
+            watchdogs: { cover: "", concept: "", environment: "" },
+            ghostrecon: { cover: "", concept: "", environment: "" },
+            projectfantasy: { cover: "", concept: "", environment: "" }
+        };
+
+        /* =========================================================================
+           BESPOKE EDITORIAL SVG ARTWORK GENERATOR (NO BROKEN EXTERNAL LINKS)
+           Creates distinct, atmospheric, print-grade compositions for every slot.
+           ========================================================================= */
+        function makeSvgDataUri(svgContent) {
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgContent);
+        }
+
+        function createGrainFilter(id) {
+            return `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer></filter>`;
+        }
+
+        const BUILTIN_ART = {
+            hero_portrait: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#242422"/>
+                        <stop offset="100%" stop-color="#121210"/>
+                    </linearGradient>
+                    ${createGrainFilter('gp')}
+                </defs>
+                <rect width="800" height="1000" fill="url(#bg)"/>
+                <rect x="44" y="44" width="712" height="912" fill="none" stroke="#3A3A36" stroke-width="1"/>
+                <circle cx="400" cy="360" r="130" fill="#2E2E2A"/>
+                <path d="M160 880 C160 640 265 555 400 555 C535 555 640 640 640 880 Z" fill="#262622"/>
+                <rect x="44" y="44" width="18" height="18" fill="#FACC15"/>
+                <text x="80" y="90" font-family="monospace" font-size="22" fill="#9A9A94" letter-spacing="3">MALMÖ / SE</text>
+                <text x="400" y="905" text-anchor="middle" font-family="monospace" font-size="20" fill="#9A9A94" letter-spacing="4">DROP PHOTO HERE</text>
+                <rect width="800" height="1000" filter="url(#gp)"/>
+            </svg>`),
+
+            podcast_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+                <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2C2720"/>
+                        <stop offset="60%" stop-color="#584733"/>
+                        <stop offset="100%" stop-color="#1B1916"/>
+                    </linearGradient>
+                    ${createGrainFilter('gpod')}
+                </defs>
+                <rect width="800" height="800" fill="url(#sky)"/>
+                <!-- Nordic sun & hills -->
+                <circle cx="585" cy="240" r="78" fill="#FACC15" opacity="0.9"/>
+                <path d="M0 520 Q200 420 420 500 T800 470 L800 800 L0 800 Z" fill="#2A241E"/>
+                <path d="M0 590 Q240 520 520 600 T800 560 L800 800 L0 800 Z" fill="#171512"/>
+                <!-- Subtle audio bars -->
+                <g fill="#FACC15" opacity="0.85">
+                    <rect x="64" y="655" width="8" height="32"/><rect x="82" y="638" width="8" height="66"/>
+                    <rect x="100" y="622" width="8" height="98"/><rect x="118" y="645" width="8" height="52"/>
+                    <rect x="136" y="630" width="8" height="82"/><rect x="154" y="652" width="8" height="38"/>
+                </g>
+                <text x="64" y="112" font-family="monospace" font-size="22" fill="#FACC15" letter-spacing="4">PODCAST · SKÅNE</text>
+                <text x="64" y="210" font-family="sans-serif" font-weight="700" font-size="78" fill="#F0F0EC" letter-spacing="-2">THE TOLT</text>
+                <text x="64" y="286" font-family="sans-serif" font-weight="700" font-size="78" fill="#FACC15" letter-spacing="-2">TALES</text>
+                <text x="200" y="680" font-family="monospace" font-size="20" fill="#D4D4CE" letter-spacing="2">ICELANDIC HORSES &amp; FARM LIFE</text>
+                <rect width="800" height="800" filter="url(#gpod)"/>
+            </svg>`),
+
+            // 1. Star Wars Outlaws (Desert Frontier)
+            outlaws_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="sw1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#24160E"/><stop offset="52%" stop-color="#A85B26"/><stop offset="100%" stop-color="#1E120C"/>
+                    </linearGradient>
+                    ${createGrainFilter('gsw1')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#sw1)"/>
+                <!-- Twin Suns -->
+                <circle cx="880" cy="215" r="76" fill="#FDE047" opacity="0.95"/>
+                <circle cx="775" cy="295" r="34" fill="#FB923C" opacity="0.85"/>
+                <!-- Mesas & Canyon -->
+                <polygon points="0,470 190,415 310,455 460,435 610,510 0,560" fill="#3D2212"/>
+                <polygon points="500,530 740,420 960,450 1200,375 1200,750 0,750 0,570" fill="#1C1009"/>
+                <rect x="64" y="54" width="16" height="16" fill="#FACC15"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">STAR WARS OUTLAWS · 2024</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="84" fill="#F0F0EC" opacity="0.14" letter-spacing="-2">OUTER RIM</text>
+                <rect width="1200" height="750" filter="url(#gsw1)"/>
+            </svg>`),
+            outlaws_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#171311"/>
+                <line x1="0" y1="500" x2="1200" y2="500" stroke="#473326" stroke-width="2"/>
+                <polygon points="180,500 320,260 540,260 660,500" fill="#2A1C13" stroke="#FACC15" stroke-width="1.5" opacity="0.85"/>
+                <rect x="740" y="310" width="290" height="190" fill="#231912" stroke="#6E472C" stroke-width="2"/>
+                <circle cx="960" cy="175" r="56" fill="none" stroke="#FACC15" stroke-width="2"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#FACC15" letter-spacing="4">CONCEPT PLATE / SETTLEMENT</text>
+                <text x="60" y="690" font-family="monospace" font-size="20" fill="#9A9A94" letter-spacing="2">MASSIVE ENTERTAINMENT · ART DIRECTION</text>
+            </svg>`),
+            outlaws_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#111319"/>
+                <circle cx="600" cy="360" r="210" fill="#293246" opacity="0.6"/>
+                <path d="M0 560 Q320 430 620 520 T1200 470 L1200 750 L0 750 Z" fill="#1E2028"/>
+                <rect x="440" y="395" width="320" height="18" fill="#FACC15" opacity="0.8"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / ORBITAL &amp; FRONTIER</text>
+            </svg>`),
+
+            // 2. The Division 2 (Overgrown Washington D.C.)
+            division2_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="d2g" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1E2923"/><stop offset="55%" stop-color="#556B4E"/><stop offset="100%" stop-color="#141714"/>
+                    </linearGradient>
+                    ${createGrainFilter('gd2')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#d2g)"/>
+                <!-- Capitol dome silhouette -->
+                <rect x="410" y="420" width="380" height="180" fill="#191D19"/>
+                <rect x="520" y="320" width="160" height="110" fill="#191D19"/>
+                <path d="M530 320 A70 70 0 0 1 670 320 Z" fill="#191D19"/>
+                <rect x="594" y="235" width="12" height="55" fill="#F97316"/>
+                <!-- SHD Orange signal ring -->
+                <circle cx="940" cy="195" r="46" fill="none" stroke="#F97316" stroke-width="5"/>
+                <path d="M0 580 L1200 580 L1200 750 L0 750 Z" fill="#101210"/>
+                <rect x="64" y="54" width="16" height="16" fill="#F97316"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">THE DIVISION 2 · 2019</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="84" fill="#F0F0EC" opacity="0.12" letter-spacing="-2">WASHINGTON D.C.</text>
+                <rect width="1200" height="750" filter="url(#gd2)"/>
+            </svg>`),
+            division2_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#141816"/>
+                <g fill="#232B26">
+                    <rect x="80" y="220" width="180" height="400"/><rect x="300" y="310" width="220" height="310"/>
+                    <rect x="580" y="180" width="200" height="440"/><rect x="840" y="280" width="260" height="340"/>
+                </g>
+                <line x1="0" y1="620" x2="1200" y2="620" stroke="#F97316" stroke-width="3"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F97316" letter-spacing="4">WORLD PRODUCTION / OVERGROWN DISTRICT</text>
+            </svg>`),
+            division2_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#191614"/>
+                <polygon points="0,750 480,380 720,380 1200,750" fill="#2A2420"/>
+                <rect x="550" y="180" width="100" height="220" fill="#3B312B"/>
+                <rect x="588" y="220" width="24" height="120" fill="#FACC15" opacity="0.7"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / SUMMER D.C. LIGHTING</text>
+            </svg>`),
+
+            // 3. Warlords of New York (Stormy Lower Manhattan)
+            wony_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="nyg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0F1924"/><stop offset="60%" stop-color="#28465E"/><stop offset="100%" stop-color="#0D1117"/>
+                    </linearGradient>
+                    ${createGrainFilter('gny')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#nyg)"/>
+                <!-- Lower Manhattan skyline -->
+                <g fill="#0D131A">
+                    <rect x="90" y="380" width="90" height="240"/><rect x="200" y="320" width="110" height="300"/>
+                    <rect x="330" y="210" width="95" height="410"/><polygon points="377,110 385,210 369,210"/>
+                    <rect x="450" y="350" width="125" height="270"/><rect x="610" y="285" width="100" height="335"/>
+                    <rect x="740" y="390" width="130" height="230"/><rect x="910" y="310" width="150" height="310"/>
+                </g>
+                <rect x="0" y="620" width="1200" height="130" fill="#090C10"/>
+                <rect x="64" y="54" width="16" height="16" fill="#38BDF8"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">WARLORDS OF NEW YORK · 2020</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="78" fill="#F0F0EC" opacity="0.12" letter-spacing="-2">MANHATTAN</text>
+                <rect width="1200" height="750" filter="url(#gny)"/>
+            </svg>`),
+            wony_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#101820"/>
+                <line x1="0" y1="200" x2="1200" y2="560" stroke="#38BDF8" stroke-width="1.5" opacity="0.5"/>
+                <rect x="240" y="250" width="720" height="260" fill="none" stroke="#476078" stroke-width="2"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#38BDF8" letter-spacing="4">CONCEPT PLATE / LOWER MANHATTAN</text>
+            </svg>`),
+            wony_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#13191F"/>
+                <path d="M0 440 L1200 440" stroke="#F97316" stroke-width="4" opacity="0.8"/>
+                <rect x="180" y="280" width="240" height="300" fill="#1E2730"/>
+                <rect x="780" y="240" width="240" height="340" fill="#1E2730"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / HARBOR &amp; STORM</text>
+            </svg>`),
+
+            // 4. The Division (Winter NYC)
+            division1_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="d1g" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22252A"/><stop offset="60%" stop-color="#4B5056"/><stop offset="100%" stop-color="#1A1B1D"/>
+                    </linearGradient>
+                    ${createGrainFilter('gd1')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#d1g)"/>
+                <!-- Street canyon -->
+                <polygon points="0,0 440,340 440,560 0,750" fill="#1C1E21"/>
+                <polygon points="1200,0 760,340 760,560 1200,750" fill="#1C1E21"/>
+                <rect x="440" y="470" width="320" height="280" fill="#2A2D32"/>
+                <circle cx="600" cy="400" r="18" fill="#F97316"/>
+                <rect x="64" y="54" width="16" height="16" fill="#F97316"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">THE DIVISION · 2016</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="84" fill="#F0F0EC" opacity="0.14" letter-spacing="-2">MIDTOWN WINTER</text>
+                <rect width="1200" height="750" filter="url(#gd1)"/>
+            </svg>`),
+            division1_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#1B1D20"/>
+                <line x1="0" y1="540" x2="1200" y2="540" stroke="#9A9A94" stroke-width="2"/>
+                <rect x="140" y="210" width="220" height="330" fill="#2D3136"/>
+                <rect x="480" y="160" width="240" height="380" fill="#25282C"/>
+                <circle cx="960" cy="370" r="70" fill="none" stroke="#F97316" stroke-width="4"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F97316" letter-spacing="4">CO-DEV BRIDGE / REFLECTIONS &amp; MASSIVE</text>
+            </svg>`),
+            division1_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#282B30"/>
+                <rect x="0" y="500" width="1200" height="250" fill="#E5E7EB" opacity="0.12"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / SNOW &amp; QUARANTINE</text>
+            </svg>`),
+
+            // 5. Watch_Dogs (Nocturnal Chicago Rain)
+            watchdogs_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="wdg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0A171E"/><stop offset="55%" stop-color="#133442"/><stop offset="100%" stop-color="#090D10"/>
+                    </linearGradient>
+                    ${createGrainFilter('gwd')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#wdg)"/>
+                <!-- Grid / ctOS motif -->
+                <g stroke="#22D3EE" stroke-width="1" opacity="0.22">
+                    <line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="360" x2="1200" y2="360"/>
+                    <line x1="0" y1="540" x2="1200" y2="540"/><line x1="300" y1="0" x2="300" y2="750"/>
+                    <line x1="600" y1="0" x2="600" y2="750"/><line x1="900" y1="0" x2="900" y2="750"/>
+                </g>
+                <rect x="520" y="210" width="160" height="330" fill="#0B1318" stroke="#22D3EE" stroke-width="2"/>
+                <circle cx="900" cy="360" r="9" fill="#22D3EE"/><circle cx="300" cy="180" r="9" fill="#FACC15"/>
+                <rect x="64" y="54" width="16" height="16" fill="#22D3EE"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">WATCH_DOGS · 2014</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="84" fill="#F0F0EC" opacity="0.14" letter-spacing="-2">CHICAGO ctOS</text>
+                <rect width="1200" height="750" filter="url(#gwd)"/>
+            </svg>`),
+            watchdogs_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#0D151A"/>
+                <rect x="200" y="200" width="800" height="350" fill="none" stroke="#22D3EE" stroke-width="2"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#22D3EE" letter-spacing="4">ONLINE &amp; LEVEL DESIGN / REFLECTIONS</text>
+            </svg>`),
+            watchdogs_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#10181F"/>
+                <line x1="0" y1="620" x2="1200" y2="620" stroke="#22D3EE" stroke-width="2"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / NIGHT BRIDGE</text>
+            </svg>`),
+
+            // 6. Ghost Recon: Future Soldier (Tactical Desert Ops)
+            ghostrecon_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="grg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#192017"/><stop offset="55%" stop-color="#3F4B37"/><stop offset="100%" stop-color="#121611"/>
+                    </linearGradient>
+                    ${createGrainFilter('ggr')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#grg)"/>
+                <!-- Crosshair reticle -->
+                <circle cx="600" cy="360" r="145" fill="none" stroke="#A3E635" stroke-width="1.5" opacity="0.65"/>
+                <line x1="410" y1="360" x2="510" y2="360" stroke="#A3E635" stroke-width="2"/>
+                <line x1="690" y1="360" x2="790" y2="360" stroke="#A3E635" stroke-width="2"/>
+                <line x1="600" y1="170" x2="600" y2="270" stroke="#A3E635" stroke-width="2"/>
+                <line x1="600" y1="450" x2="600" y2="550" stroke="#A3E635" stroke-width="2"/>
+                <rect x="64" y="54" width="16" height="16" fill="#A3E635"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">GHOST RECON: FUTURE SOLDIER · 2012</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="82" fill="#F0F0EC" opacity="0.12" letter-spacing="-2">GUERRILLA</text>
+                <rect width="1200" height="750" filter="url(#ggr)"/>
+            </svg>`),
+            ghostrecon_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#151914"/>
+                <polygon points="150,550 600,190 1050,550" fill="none" stroke="#A3E635" stroke-width="2" opacity="0.6"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#A3E635" letter-spacing="4">ART CAMPAIGN &amp; GUERRILLA MODE</text>
+            </svg>`),
+            ghostrecon_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#1E211A"/>
+                <path d="M0 520 Q400 410 800 500 T1200 440 L1200 750 L0 750 Z" fill="#141612"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">ENVIRONMENT / ARID THEATER</text>
+            </svg>`),
+
+            // 7. Project Fantasy (Dark Fantasy Monolith)
+            projectfantasy_cover: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <defs>
+                    <linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#17161C"/><stop offset="55%" stop-color="#353140"/><stop offset="100%" stop-color="#0E0E12"/>
+                    </linearGradient>
+                    ${createGrainFilter('gpf')}
+                </defs>
+                <rect width="1200" height="750" fill="url(#pfg)"/>
+                <!-- Monolith -->
+                <polygon points="560,150 640,150 690,620 510,620" fill="#111014" stroke="#FACC15" stroke-width="1.5" opacity="0.9"/>
+                <path d="M0 620 L1200 620 L1200 750 L0 750 Z" fill="#0B0A0D"/>
+                <rect x="64" y="54" width="16" height="16" fill="#FACC15"/>
+                <text x="96" y="69" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">PROJECT FANTASY · IO INTERACTIVE</text>
+                <text x="64" y="690" font-family="sans-serif" font-weight="700" font-size="82" fill="#F0F0EC" opacity="0.12" letter-spacing="-2">EXECUTIVE</text>
+                <rect width="1200" height="750" filter="url(#gpf)"/>
+            </svg>`),
+            projectfantasy_concept: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#141318"/>
+                <circle cx="600" cy="375" r="190" fill="none" stroke="#FACC15" stroke-width="1.5" opacity="0.5"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#FACC15" letter-spacing="4">EXECUTIVE CHAPTER · 2025–2026</text>
+            </svg>`),
+            projectfantasy_environment: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+                <rect width="1200" height="750" fill="#18171C"/>
+                <text x="60" y="70" font-family="monospace" font-size="22" fill="#F0F0EC" letter-spacing="4">MALMÖ STUDIO · UNSHIPPED IP</text>
+            </svg>`)
+        };
+
+        /* =========================================================================
+           LOCAL STORAGE IMAGE OVERRIDES (UPLOAD / PASTE URL)
+           ========================================================================= */
+        const STORAGE_KEY_IMAGES = 'lld_custom_images_v1';
+        let customImages = {};
+        try {
+            customImages = JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGES) || '{}');
+        } catch (e) { customImages = {}; }
+
+        function saveCustomImage(slotKey, dataOrUrl) {
+            customImages[slotKey] = dataOrUrl;
+            try {
+                localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(customImages));
+            } catch (err) {
+                showToast('Image too large to persist locally (displayed for session)');
+            }
+            applyAllImages();
+        }
+
+        function getSlotImage(projectId, subKey = 'cover') {
+            if (projectId === 'hero_portrait' || projectId === 'podcast_cover') {
+                return customImages[projectId] || PROJECT_ARTWORK[projectId] || BUILTIN_ART[projectId];
+            }
+            const key = `${projectId}_${subKey}`;
+            const cfg = PROJECT_ARTWORK[projectId] && PROJECT_ARTWORK[projectId][subKey];
+            return customImages[key] || cfg || BUILTIN_ART[key] || '';
+        }
+
+        /* =========================================================================
+           PROJECTS DATASET
+           ========================================================================= */
+        const PROJECTS = [
+            {
+                id: 'outlaws',
+                title: 'Star Wars Outlaws',
+                year: '2024',
+                category: 'aaa',
+                role: 'Senior Producer',
+                studioShort: 'Massive Entertainment',
+                studios: 'Massive Entertainment & partner studios · Ubisoft',
+                release: 'Aug 30, 2024',
+                platforms: 'Xbox Series X|S, PS5, PC',
+                score: '77%',
+                summary: 'Senior Producer on Massive Entertainment’s open-world Star Wars release across current-gen consoles and PC.',
+                details: 'Served as Senior Producer on Star Wars Outlaws, coordinating cross-discipline production, studio dependencies, and milestone execution through global launch on August 30, 2024 (early access August 27).'
+            },
+            {
+                id: 'division2',
+                title: "Tom Clancy's The Division 2",
+                year: '2019',
+                category: 'aaa',
+                role: 'World Producer',
+                studioShort: 'Massive & 4 Studios',
+                studios: 'Massive, Reflections, Redstorm, Annecy, Sofia · Ubisoft',
+                release: 'Mar 15, 2019',
+                platforms: 'Xbox One, PS4, PC',
+                score: '83%',
+                summary: 'World Producer aligning open-world content and systems across five Ubisoft studios.',
+                details: 'Owned World Production for The Division 2 across Massive Entertainment and four international co-development studios, keeping large-scale open-world content on schedule for launch.'
+            },
+            {
+                id: 'wony',
+                title: 'The Division 2: Warlords of New York',
+                year: '2020',
+                category: 'expansion',
+                role: 'Producer',
+                studioShort: 'Massive & 3 Studios',
+                studios: 'Massive, Reflections, Leamington, Annecy · Ubisoft',
+                release: 'Mar 3, 2020',
+                platforms: 'Xbox One, PS4, PC',
+                score: '74%',
+                summary: 'Producer on the major Lower Manhattan expansion delivered on a tight live-service schedule.',
+                details: 'Produced Warlords of New York across four Ubisoft studios, coordinating narrative expansion deliverables, milestone reviews, and live-game readiness.'
+            },
+            {
+                id: 'division1',
+                title: "Tom Clancy's The Division",
+                year: '2016',
+                category: 'aaa',
+                role: 'Floor / Senior Associate Producer',
+                studioShort: 'Massive & Reflections',
+                studios: 'Massive, Reflections, Redstorm, Annecy · Ubisoft',
+                release: 'Mar 2016',
+                platforms: 'Xbox One, PS4, PC',
+                score: '81%',
+                summary: 'Moved to Malmö for a final-year production mission bridging Reflections (UK) and Massive (Sweden).',
+                details: 'Started on The Division as Associate Producer at Ubisoft Reflections (UK) before completing a 1-year mission in Malmö as Floor / Senior Associate Producer for the push to ship.'
+            },
+            {
+                id: 'watchdogs',
+                title: 'Watch_Dogs',
+                year: '2014',
+                category: 'aaa',
+                role: 'Associate Producer (Online & LD)',
+                studioShort: 'Ubisoft Reflections',
+                studios: 'Ubisoft Montreal, Reflections, Paris · Ubisoft',
+                release: 'May 2014',
+                platforms: 'Xbox One, PS4, PC, Xbox 360',
+                score: '82%',
+                summary: 'In charge of the Online team and Level Design team at Ubisoft Reflections in Newcastle.',
+                details: 'Led production for both the Online team and Level Design team at Reflections, supporting Ubisoft’s open-world release across two console generations.'
+            },
+            {
+                id: 'ghostrecon',
+                title: 'Ghost Recon: Future Soldier',
+                year: '2012',
+                category: 'aaa',
+                role: 'Associate Producer (Guerrilla & Art)',
+                studioShort: 'Ubisoft Paris',
+                studios: 'Ubisoft Paris, Redstorm · Ubisoft',
+                release: 'May 24, 2012',
+                platforms: 'Xbox 360, PS3',
+                score: '80/100',
+                summary: 'Ran the Guerrilla mode team and supported the Campaign Art team at Ubisoft Paris.',
+                details: 'Oversaw production for the Guerrilla game mode team and served as Art Associate Producer for the Campaign Art team in Paris.'
+            },
+            {
+                id: 'projectfantasy',
+                title: 'Project Fantasy',
+                year: '2025–2026',
+                category: 'executive',
+                role: 'Executive Producer',
+                studioShort: 'IO Interactive',
+                studios: 'IO Interactive (Malmö, Sweden)',
+                release: 'Unshipped',
+                platforms: 'TBA',
+                score: 'Executive',
+                summary: 'Executive Producer leading IO Interactive’s fantasy IP chapter in Malmö (2025–2026).',
+                details: 'Joined IO Interactive in May 2025 as Executive Producer on Project Fantasy, guiding studio-level alignment, roadmap discipline, and leadership through June 2026.'
+            }
+        ];
+
+        const CAROUSEL_SLIDES = [
+            { id: 'outlaws', label: 'Flagship · 2024', title: 'Star Wars Outlaws', meta: 'Senior Producer · Massive Entertainment · 77%', desc: 'Open-world Star Wars release shipped August 2024 on Xbox Series X|S, PS5, and PC.', cta: 'View Project', type: 'project' },
+            { id: 'division2', label: 'World Production · 2019', title: "Tom Clancy's The Division 2", meta: 'World Producer · 5 Ubisoft Studios · 83%', desc: 'Multi-studio open-world delivery across Massive, Reflections, Redstorm, Annecy, and Sofia.', cta: 'View Project', type: 'project' },
+            { id: 'projectfantasy', label: 'Executive · 2025–2026', title: 'Project Fantasy', meta: 'Executive Producer · IO Interactive · Malmö', desc: 'Executive production leadership on IO Interactive’s fantasy IP in southern Sweden.', cta: 'View Project', type: 'project' },
+            { id: 'watchdogs', label: 'Reflections · 2014', title: 'Watch_Dogs', meta: 'Associate Producer · Online & Level Design · 82%', desc: 'Led the Online and Level Design teams in Newcastle on Ubisoft’s cross-gen open-world title.', cta: 'View Project', type: 'project' },
+            { id: 'podcast_cover', label: 'Podcast · Off the Clock', title: 'The Tolt Tales', meta: '25+ Episodes · ~15,000 Downloads · Skåne, SE', desc: 'Conversations about Icelandic horses, training, and daily life on a small Swedish horse farm.', cta: 'Listen Below', type: 'anchor', href: '#podcast' }
+        ];
+
+        /* =========================================================================
+           THEME TOGGLE (DARK CHARCOAL / LIGHT GREY)
+           ========================================================================= */
+        const rootHtml = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeLabel = document.getElementById('theme-label');
+        const iconSun = document.getElementById('theme-icon-sun');
+        const iconMoon = document.getElementById('theme-icon-moon');
+
+        function setTheme(theme) {
+            rootHtml.setAttribute('data-theme', theme);
+            try { localStorage.setItem('lld_theme', theme); } catch (e) {}
+            const isDark = theme === 'dark';
+            themeLabel.textContent = isDark ? 'Light' : 'Dark';
+            iconSun.classList.toggle('hidden', !isDark);
+            iconMoon.classList.toggle('hidden', isDark);
+        }
+
+        const savedTheme = (() => {
+            try { return localStorage.getItem('lld_theme') || 'dark'; } catch (e) { return 'dark'; }
+        })();
+        setTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        /* =========================================================================
+           RENDER CAROUSEL
+           ========================================================================= */
+        const track = document.getElementById('carousel-track');
+        const progressEl = document.getElementById('carousel-progress');
+        const counterEl = document.getElementById('carousel-counter');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const toggleBtn = document.getElementById('carousel-toggle');
+        const pauseIcon = document.getElementById('carousel-icon-pause');
+        const playIcon = document.getElementById('carousel-icon-play');
+        const viewport = document.getElementById('carousel-viewport');
+
+        const SLIDE_MS = 6000;
+        let activeSlide = 0;
+        let isPlaying = true;
+        let isHovered = false;
+        let elapsed = 0;
+        let lastTime = performance.now();
+
+        function renderCarousel() {
+            track.innerHTML = '';
+            progressEl.innerHTML = '';
+
+            CAROUSEL_SLIDES.forEach((s, idx) => {
+                const imgSrc = s.id === 'podcast_cover' ? getSlotImage('podcast_cover') : getSlotImage(s.id, 'cover');
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.innerHTML = `
+                    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                            <div class="lg:col-span-7">
+                                <div class="aspect-[16/10] w-full overflow-hidden rule bg-surface-alt">
+                                    <img src="${imgSrc}" alt="${s.title}" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <div class="font-mono text-[11px] uppercase tracking-widest text-accent-hi mb-3">${s.label}</div>
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink mb-2">${s.title}</h2>
+                                <p class="font-mono text-xs text-muted mb-4">${s.meta}</p>
+                                <p class="text-sm sm:text-base text-muted leading-relaxed mb-7">${s.desc}</p>
+                                ${s.type === 'project'
+                                    ? `<button type="button" data-open-project="${s.id}" class="px-5 py-2.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer">${s.cta} &rarr;</button>`
+                                    : `<a href="${s.href}" class="inline-block px-5 py-2.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity">${s.cta} &darr;</a>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+                track.appendChild(slide);
+
+                const seg = document.createElement('button');
+                seg.type = 'button';
+                seg.setAttribute('aria-label', `Slide ${idx + 1}`);
+                seg.className = 'h-1 flex-1 bg-surface-alt overflow-hidden cursor-pointer';
+                seg.innerHTML = `<span class="seg-bar block h-full w-0 bg-accent"></span>`;
+                seg.addEventListener('click', () => goTo(idx));
+                progressEl.appendChild(seg);
+            });
+
+            track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            updateProgressBars();
+        }
+
+        function updateProgressBars() {
+            counterEl.textContent = `${String(activeSlide + 1).padStart(2, '0')}/${String(CAROUSEL_SLIDES.length).padStart(2, '0')}`;
+            progressEl.querySelectorAll('.seg-bar').forEach((bar, i) => {
+                if (i < activeSlide) bar.style.width = '100%';
+                else if (i === activeSlide) bar.style.width = `${Math.min(100, (elapsed / SLIDE_MS) * 100)}%`;
+                else bar.style.width = '0%';
+            });
+        }
+
+        function goTo(idx) {
+            activeSlide = (idx + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length;
+            elapsed = 0;
+            track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            updateProgressBars();
+        }
+
+        function tick(now) {
+            const dt = now - lastTime;
+            lastTime = now;
+            if (isPlaying && !isHovered && modal.classList.contains('hidden')) {
+                elapsed += dt;
+                if (elapsed >= SLIDE_MS) goTo(activeSlide + 1);
+                else {
+                    const bar = progressEl.querySelectorAll('.seg-bar')[activeSlide];
+                    if (bar) bar.style.width = `${Math.min(100, (elapsed / SLIDE_MS) * 100)}%`;
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        track.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-open-project]');
+            if (btn) openModal(btn.dataset.openProject);
+        });
+        prevBtn.addEventListener('click', () => goTo(activeSlide - 1));
+        nextBtn.addEventListener('click', () => goTo(activeSlide + 1));
+        toggleBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            pauseIcon.classList.toggle('hidden', !isPlaying);
+            playIcon.classList.toggle('hidden', isPlaying);
+            lastTime = performance.now();
+        });
+        viewport.addEventListener('mouseenter', () => { isHovered = true; });
+        viewport.addEventListener('mouseleave', () => { isHovered = false; lastTime = performance.now(); });
+        viewport.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') goTo(activeSlide - 1);
+            if (e.key === 'ArrowRight') goTo(activeSlide + 1);
+        });
+
+        let touchStartX = 0;
+        viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+            const d = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(d) > 45) goTo(d > 0 ? activeSlide + 1 : activeSlide - 1);
+        }, { passive: true });
+
+        /* =========================================================================
+           RENDER WORK GRID
+           ========================================================================= */
+        const workGrid = document.getElementById('work-grid');
+        let activeFilter = 'all';
+
+        function renderWorkGrid() {
+            workGrid.innerHTML = '';
+            const items = activeFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === activeFilter);
+
+            items.forEach(p => {
+                const card = document.createElement('article');
+                card.className = 'work-card rule bg-surface rounded-[2px] flex flex-col overflow-hidden';
+                card.innerHTML = `
+                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-alt cursor-pointer" data-card-open="${p.id}">
+                        <img src="${getSlotImage(p.id, 'cover')}" alt="${p.title}" class="card-media w-full h-full object-cover">
+                        <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4" onclick="event.stopPropagation()">
+                            <button type="button" data-edit-slot="${p.id}_cover" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">Upload Cover</button>
+                            <button type="button" data-url-slot="${p.id}_cover" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">Paste URL</button>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-2">
+                                <span>${p.year} &middot; ${p.studioShort}</span>
+                                <span class="text-accent-hi font-semibold">${p.score}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-ink leading-snug mb-1 cursor-pointer hover:text-accent-hi transition-colors" data-card-open="${p.id}">${p.title}</h3>
+                            <div class="font-mono text-xs text-muted mb-3">${p.role}</div>
+                            <p class="text-sm text-muted leading-relaxed">${p.summary}</p>
+                        </div>
+                        <div class="mt-5 pt-3 rule-t flex items-center justify-between font-mono text-[11px]">
+                            <span class="text-muted">${p.platforms}</span>
+                            <button type="button" data-card-open="${p.id}" class="text-ink uppercase tracking-wider hover:text-accent-hi cursor-pointer">Details &rarr;</button>
+                        </div>
+                    </div>
+                `;
+                workGrid.appendChild(card);
+            });
+        }
+
+        workGrid.addEventListener('click', (e) => {
+            const opener = e.target.closest('[data-card-open]');
+            if (opener && !e.target.closest('.edit-overlay')) {
+                openModal(opener.dataset.cardOpen);
+            }
+        });
+
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeFilter = tab.dataset.filter;
+                renderWorkGrid();
+            });
+        });
+
+        /* =========================================================================
+           PROJECT DETAIL MODAL WITH MULTI-IMAGE GALLERY
+           ========================================================================= */
+        const modal = document.getElementById('project-modal');
+        const modalMainImg = document.getElementById('modal-main-img');
+        const modalThumbs = document.getElementById('modal-thumbs');
+        let currentModalProject = null;
+        let currentModalSubKey = 'cover';
+
+        function openModal(id) {
+            const p = PROJECTS.find(x => x.id === id);
+            if (!p) return;
+            currentModalProject = p;
+            currentModalSubKey = 'cover';
+
+            document.getElementById('modal-eyebrow').textContent = `${p.studioShort} · ${p.year}`;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-description').textContent = p.details;
+            document.getElementById('modal-role').textContent = p.role;
+            document.getElementById('modal-year').textContent = p.release;
+            document.getElementById('modal-score').textContent = p.score;
+            document.getElementById('modal-platforms').textContent = p.platforms;
+            document.getElementById('modal-studios').textContent = p.studios;
+
+            renderModalGallery();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderModalGallery() {
+            if (!currentModalProject) return;
+            const slots = [
+                { key: 'cover', label: 'Cover Art' },
+                { key: 'concept', label: 'Concept Art' },
+                { key: 'environment', label: 'Environment' }
+            ];
+            modalMainImg.src = getSlotImage(currentModalProject.id, currentModalSubKey);
+            modalThumbs.innerHTML = '';
+
+            slots.forEach(slot => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const active = slot.key === currentModalSubKey;
+                btn.className = `text-left cursor-pointer border ${active ? 'border-[#FACC15]' : 'border-[var(--border)]'} bg-canvas overflow-hidden`;
+                btn.innerHTML = `
+                    <div class="aspect-[16/10] w-full overflow-hidden">
+                        <img src="${getSlotImage(currentModalProject.id, slot.key)}" alt="${slot.label}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${active ? 'text-accent-hi' : 'text-muted'}">${slot.label}</div>
+                `;
+                btn.addEventListener('click', () => {
+                    currentModalSubKey = slot.key;
+                    renderModalGallery();
+                });
+                modalThumbs.appendChild(btn);
+            });
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            lastTime = performance.now();
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!urlModal.classList.contains('hidden')) closeUrlModal();
+                else if (!modal.classList.contains('hidden')) closeModal();
+            }
+        });
+
+        /* =========================================================================
+           EDIT IMAGES MODE (UPLOAD LOCAL FILE OR PASTE URL)
+           ========================================================================= */
+        const editBtn = document.getElementById('toggle-edit-images');
+        const editLabel = document.getElementById('edit-images-label');
+        const resetBtn = document.getElementById('reset-images-btn');
+        const fileInput = document.getElementById('image-file-input');
+        const urlModal = document.getElementById('url-modal');
+        const urlInput = document.getElementById('url-modal-input');
+        let pendingSlotKey = null;
+
+        editBtn.addEventListener('click', () => {
+            const on = document.body.classList.toggle('editing-images');
+            editLabel.textContent = on ? 'Done Editing' : 'Edit Images';
+            resetBtn.classList.toggle('hidden', !on);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            customImages = {};
+            try { localStorage.removeItem(STORAGE_KEY_IMAGES); } catch (e) {}
+            applyAllImages();
+            showToast('Reset to default artwork');
+        });
+
+        document.getElementById('quick-portrait-swap').addEventListener('click', () => triggerFileUpload('hero_portrait'));
+        document.getElementById('modal-upload-active').addEventListener('click', () => {
+            if (currentModalProject) triggerFileUpload(`${currentModalProject.id}_${currentModalSubKey}`);
+        });
+        document.getElementById('modal-url-active').addEventListener('click', () => {
+            if (currentModalProject) openUrlModal(`${currentModalProject.id}_${currentModalSubKey}`);
+        });
+
+        document.body.addEventListener('click', (e) => {
+            const uploadBtn = e.target.closest('[data-edit-slot]');
+            if (uploadBtn) triggerFileUpload(uploadBtn.dataset.editSlot);
+            const urlBtn = e.target.closest('[data-url-slot]');
+            if (urlBtn) openUrlModal(urlBtn.dataset.urlSlot);
+        });
+
+        function triggerFileUpload(slotKey) {
+            pendingSlotKey = slotKey;
+            fileInput.value = '';
+            fileInput.click();
+        }
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file || !pendingSlotKey) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                saveCustomImage(pendingSlotKey, reader.result);
+                showToast('Image updated');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function openUrlModal(slotKey) {
+            pendingSlotKey = slotKey;
+            urlInput.value = '';
+            urlModal.classList.remove('hidden');
+            urlModal.classList.add('flex');
+            urlInput.focus();
+        }
+
+        function closeUrlModal() {
+            urlModal.classList.add('hidden');
+            urlModal.classList.remove('flex');
+        }
+
+        document.getElementById('url-modal-cancel').addEventListener('click', closeUrlModal);
+        document.getElementById('url-modal-save').addEventListener('click', () => {
+            const val = urlInput.value.trim();
+            if (val && pendingSlotKey) {
+                saveCustomImage(pendingSlotKey, val);
+                showToast('Image URL saved');
+            }
+            closeUrlModal();
+        });
+
+        function applyAllImages() {
+            document.getElementById('hero-portrait-img').src = getSlotImage('hero_portrait');
+            document.getElementById('podcast-cover-img').src = getSlotImage('podcast_cover');
+            renderCarousel();
+            renderWorkGrid();
+            if (!modal.classList.contains('hidden')) renderModalGallery();
+        }
+
+        /* =========================================================================
+           EARLIER CREDITS DRAWER & COPY EMAIL
+           ========================================================================= */
+        const archiveBody = document.getElementById('archive-body');
+        const archiveSymbol = document.getElementById('archive-symbol');
+        document.getElementById('archive-toggle').addEventListener('click', () => {
+            const open = archiveBody.classList.toggle('open');
+            archiveSymbol.textContent = open ? '−' : '+';
+        });
+
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+            const email = 'ledain.lionel@gmail.com';
+            const temp = document.createElement('input');
+            temp.value = email;
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(temp);
+            showToast('Copied: ' + email);
+        });
+
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        /* INIT */
+        applyAllImages();
+        requestAnimationFrame(tick);
+    </script>
+</body>
+</html>

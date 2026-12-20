@@ -786,7 +786,7 @@
             podcast_cover: "https://storage.buzzsprout.com/4xkoz548vce8r8r53sc3umuz01ww",
             outlaws: { cover: "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3REeukJzK4c9XdJqQv8n8h/29ec5e70eb984c3c43903fdf05d21a2d/SWO_Art_960x540.png", concept: "img/outlaws/concept-kijimi.jpg", environment: "img/outlaws/environment-galaxy-of-opportunity.jpg", environment2: "img/outlaws/environment-cast-of-outlaws.jpg" },
             division2: { cover: "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3FYr0BWQBNMOtsszigyDo4/1d3bc068ecaa865006c4149dac6c6eb2/tctd2-meta_images_default-960x540.jpg", concept: "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3XMydTdAnuWyEMRWKBSG4x/4ad4a92c19e777f7951d477f5fea3b49/tctd2_reco-content_story_530x297.jpg", environment: "" },
-            wony: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShViaein_sn3OilhFtMCAAAETbINFqVG9tmSFDtsoJ2A&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6_pfiNNJ-YLSpLf6EaXwlrmijfp61fwAOgKnWnPxOvA&s=10", environment: "https://kotaku.com/app/uploads/2020/02/j1zyfiodtifckuwroubc-1200x675.jpg" },
+            wony: { positions: { cover: "center top" }, cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShViaein_sn3OilhFtMCAAAETbINFqVG9tmSFDtsoJ2A&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6_pfiNNJ-YLSpLf6EaXwlrmijfp61fwAOgKnWnPxOvA&s=10", environment: "https://kotaku.com/app/uploads/2020/02/j1zyfiodtifckuwroubc-1200x675.jpg" },
             division1: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKHI-0_drNVH6zhDGeTGm_rxx_uq5hHXVYvbehzgNYPw&s=10", concept: "https://www.engadget.com/engadget/2014-03-17-ubisoft-massive-releases-new-concept-art-for-the-division/The-Division-Concept-Art-Hub-l.jpg", environment: "https://gamesbeat.com/wp-content/uploads/2025/05/TD_screen_covergameplay_e3_140609_4pmPST_1402343526-2.jpg" },
             watchdogs: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0F0S8NW14fbqy7vajeqH5F6GNcOMCPmr2BUuqotwZhQ&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnnt6ZgGR8_wafRU8N1YAfSVOQYu3S0DkK6pgvKv9VZ9Q08GxT9GK2eKU&s=10", environment: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghczqQhV_lCZPeu_JwjI2JtdgIn7zkJ2wl-xeA0wGL3o5TlG1U5uXMixETtp8Z2_4F1mysCZ6HxZOFEgeVW2nhL49zBK7gnFSg0DQ9c-BNAMPpWvvzRjBUGzvLyhvZyukmnEFUBfJlh7k/s1600/Watch+Dogs+1.jpg" },
             ghostrecon: { cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYolJBsSFJjDjnIrOyEzGCG-olQXeB-64Pl352rSPmHg&s=10", concept: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS85UNR4x3DH1BUaypZSZFRKM73SRs8brjOXu8zH46Tw&s=10", environment: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS181llexQDCWqLbVOjEdF2wJCQBN3gH9PCTsvFIN1HNg&s=10", labels: { environment: "Concept Art" } },
@@ -1088,6 +1088,12 @@
             </svg>`)
         };
 
+        // Optional per-picture framing, e.g. positions: { cover: "center top" } keeps the top (title) visible
+        function getSlotPos(projectId, subKey = 'cover') {
+            const art = PROJECT_ARTWORK[projectId];
+            return (art && art.positions && art.positions[subKey]) || 'center';
+        }
+
         function getSlotImage(projectId, subKey = 'cover') {
             if (projectId === 'hero_portrait' || projectId === 'podcast_cover') {
                 return PROJECT_ARTWORK[projectId] || BUILTIN_ART[projectId];
@@ -1269,7 +1275,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                             <div class="lg:col-span-7">
                                 <div class="img-frame aspect-[16/10] w-full overflow-hidden bg-surface-alt">
-                                    <img src="${imgSrc}" alt="${s.title}" class="w-full h-full object-cover">
+                                    <img src="${imgSrc}" alt="${s.title}" class="w-full h-full object-cover" style="object-position:${getSlotPos(s.id)}">
                                 </div>
                             </div>
                             <div class="lg:col-span-5">
@@ -1371,7 +1377,7 @@
                 card.className = 'work-card rule bg-surface rounded-[2px] flex flex-col overflow-hidden';
                 card.innerHTML = `
                     <div class="img-frame relative aspect-[16/10] w-full overflow-hidden bg-surface-alt cursor-pointer" data-card-open="${p.id}">
-                        <img src="${getSlotImage(p.id, 'cover')}" alt="${p.title}" class="card-media w-full h-full object-cover">
+                        <img src="${getSlotImage(p.id, 'cover')}" alt="${p.title}" class="card-media w-full h-full object-cover" style="object-position:${getSlotPos(p.id)}">
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
@@ -1468,6 +1474,7 @@
             modalThumbs.style.gridTemplateColumns = `repeat(${imgs.length}, minmax(0, 1fr))`;
             const show = (i) => {
                 modalMainImg.src = imgs[i];
+                modalMainImg.style.objectPosition = 'center';
                 [...modalThumbs.children].forEach((b, j) => {
                     b.className = `cursor-pointer border ${i === j ? 'border-[#FACC15]' : 'border-[var(--border)]'} bg-canvas overflow-hidden`;
                 });
@@ -1522,6 +1529,7 @@
             modalThumbs.style.gridTemplateColumns = `repeat(${slots.length}, minmax(0, 1fr))`;
             modalThumbs.style.display = slots.length > 1 ? '' : 'none';
             modalMainImg.src = getSlotImage(currentModalProject.id, currentModalSubKey);
+            modalMainImg.style.objectPosition = getSlotPos(currentModalProject.id, currentModalSubKey);
             modalThumbs.innerHTML = '';
 
             slots.forEach(slot => {
@@ -1531,7 +1539,7 @@
                 btn.className = `text-left cursor-pointer border ${active ? 'border-[#FACC15]' : 'border-[var(--border)]'} bg-canvas overflow-hidden`;
                 btn.innerHTML = `
                     <div class="aspect-[16/10] w-full overflow-hidden">
-                        <img src="${getSlotImage(currentModalProject.id, slot.key)}" alt="${slot.label}" class="w-full h-full object-cover">
+                        <img src="${getSlotImage(currentModalProject.id, slot.key)}" alt="${slot.label}" class="w-full h-full object-cover" style="object-position:${getSlotPos(currentModalProject.id, slot.key)}">
                     </div>
                     <div class="px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${active ? 'text-accent-hi' : 'text-muted'}">${slot.label}</div>
                 `;

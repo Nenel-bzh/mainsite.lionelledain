@@ -110,14 +110,6 @@
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Edit Images Mode indicator */
-        .edit-overlay {
-            display: none;
-        }
-        body.editing-images .edit-overlay {
-            display: flex;
-        }
-
         /* Filter Tabs */
         .filter-tab {
             border-bottom: 2px solid transparent;
@@ -150,9 +142,6 @@
     </style>
 </head>
 <body class="antialiased selection:bg-[#FACC15] selection:text-[#0E0E0E]">
-
-    <!-- Hidden file input used by Edit Images mode -->
-    <input type="file" id="image-file-input" accept="image/*" class="hidden">
 
     <!-- =========================================================
          1. TOP NAVIGATION BAR
@@ -257,24 +246,14 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Crisp Portrait Frame (Click/Swap supported) -->
+                <!-- Right Column: Crisp Portrait Frame -->
                 <div class="lg:col-span-4 w-full max-w-sm lg:max-w-none">
                     <div class="rule bg-surface p-2 rounded-[2px]">
                         <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-alt">
                             <img id="hero-portrait-img" alt="Lionel Le Dain portrait" class="w-full h-full object-cover">
-                            <!-- Overlay for Edit Images Mode -->
-                            <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4 text-center">
-                                <button type="button" data-edit-slot="hero_portrait" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
-                                    Upload Portrait
-                                </button>
-                                <button type="button" data-url-slot="hero_portrait" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
-                                    Paste URL
-                                </button>
-                            </div>
                         </div>
                         <div class="pt-2.5 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-muted">
                             <span>PORTRAIT / 2026</span>
-                            <button type="button" id="quick-portrait-swap" class="text-accent-hi hover:underline cursor-pointer">Swap photo</button>
                         </div>
                     </div>
                 </div>
@@ -337,18 +316,6 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-4">
-                    <!-- Subtle Edit Images Mode Toggle -->
-                    <button id="toggle-edit-images" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] rule bg-surface font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink hover:border-[#FACC15] transition-colors cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span id="edit-images-label">Edit Images</span>
-                    </button>
-
-                    <!-- Reset Custom Images (hidden unless editing) -->
-                    <button id="reset-images-btn" type="button" class="hidden px-3 py-1.5 rounded-[2px] rule bg-canvas font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink cursor-pointer">
-                        Reset Art
-                    </button>
                 </div>
             </div>
 
@@ -573,14 +540,6 @@
                         <div class="rule bg-surface p-2 rounded-[2px]">
                             <div class="relative aspect-square w-full overflow-hidden bg-surface-alt">
                                 <img id="podcast-cover-img" alt="The Tolt Tales podcast cover" class="w-full h-full object-cover">
-                                <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4 text-center">
-                                    <button type="button" data-edit-slot="podcast_cover" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
-                                        Upload Cover
-                                    </button>
-                                    <button type="button" data-url-slot="podcast_cover" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
-                                        Paste URL
-                                    </button>
-                                </div>
                             </div>
                             <div class="pt-2.5 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-muted">
                                 <span>25+ EPISODES</span>
@@ -757,14 +716,6 @@
                 <!-- Main Gallery Image -->
                 <div class="relative aspect-[16/9] w-full overflow-hidden rule bg-surface-alt">
                     <img id="modal-main-img" alt="Project artwork" class="w-full h-full object-cover">
-                    <div class="edit-overlay absolute inset-0 bg-black/60 items-center justify-center gap-3 p-4">
-                        <button type="button" id="modal-upload-active" class="px-3.5 py-2 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">
-                            Upload This Image
-                        </button>
-                        <button type="button" id="modal-url-active" class="px-3.5 py-2 rounded-[2px] border border-white/50 text-white font-mono text-xs uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">
-                            Paste URL
-                        </button>
-                    </div>
                 </div>
 
                 <!-- Multi-image Thumbnail Strip -->
@@ -805,19 +756,6 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         URL INPUT MODAL (FOR PASTING CUSTOM IMAGE URLs)
-         ========================================================= -->
-    <div id="url-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80">
-        <div class="w-full max-w-md rule bg-surface p-5 rounded-[2px] space-y-4">
-            <div class="font-mono text-xs uppercase tracking-wider text-accent-hi">Paste Image URL</div>
-            <input id="url-modal-input" type="url" placeholder="https://example.com/cover.jpg" class="w-full px-3 py-2.5 rule bg-canvas text-ink font-mono text-xs focus:outline-none focus:border-[#FACC15]">
-            <div class="flex justify-end gap-2">
-                <button id="url-modal-cancel" type="button" class="px-4 py-2 rule bg-canvas font-mono text-xs uppercase text-muted hover:text-ink cursor-pointer">Cancel</button>
-                <button id="url-modal-save" type="button" class="px-4 py-2 bg-accent font-mono text-xs font-semibold uppercase cursor-pointer">Save Image</button>
-            </div>
-        </div>
-    </div>
 
     <!-- TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-[70] px-4 py-2.5 bg-accent font-mono text-xs font-semibold uppercase tracking-wider opacity-0 pointer-events-none transition-opacity duration-200">
@@ -1138,32 +1076,13 @@
             </svg>`)
         };
 
-        /* =========================================================================
-           LOCAL STORAGE IMAGE OVERRIDES (UPLOAD / PASTE URL)
-           ========================================================================= */
-        const STORAGE_KEY_IMAGES = 'lld_custom_images_v1';
-        let customImages = {};
-        try {
-            customImages = JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGES) || '{}');
-        } catch (e) { customImages = {}; }
-
-        function saveCustomImage(slotKey, dataOrUrl) {
-            customImages[slotKey] = dataOrUrl;
-            try {
-                localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(customImages));
-            } catch (err) {
-                showToast('Image too large to persist locally (displayed for session)');
-            }
-            applyAllImages();
-        }
-
         function getSlotImage(projectId, subKey = 'cover') {
             if (projectId === 'hero_portrait' || projectId === 'podcast_cover') {
-                return customImages[projectId] || PROJECT_ARTWORK[projectId] || BUILTIN_ART[projectId];
+                return PROJECT_ARTWORK[projectId] || BUILTIN_ART[projectId];
             }
             const key = `${projectId}_${subKey}`;
             const cfg = PROJECT_ARTWORK[projectId] && PROJECT_ARTWORK[projectId][subKey];
-            return customImages[key] || cfg || BUILTIN_ART[key] || '';
+            return cfg || BUILTIN_ART[key] || '';
         }
 
         /* =========================================================================
@@ -1441,10 +1360,6 @@
                 card.innerHTML = `
                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-alt cursor-pointer" data-card-open="${p.id}">
                         <img src="${getSlotImage(p.id, 'cover')}" alt="${p.title}" class="card-media w-full h-full object-cover">
-                        <div class="edit-overlay absolute inset-0 bg-black/65 items-center justify-center flex-col gap-2 p-4" onclick="event.stopPropagation()">
-                            <button type="button" data-edit-slot="${p.id}_cover" class="px-3 py-1.5 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer">Upload Cover</button>
-                            <button type="button" data-url-slot="${p.id}_cover" class="px-3 py-1 rounded-[2px] border border-white/40 text-white font-mono text-[11px] uppercase tracking-wider cursor-pointer hover:border-[#FACC15]">Paste URL</button>
-                        </div>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
@@ -1468,7 +1383,7 @@
 
         workGrid.addEventListener('click', (e) => {
             const opener = e.target.closest('[data-card-open]');
-            if (opener && !e.target.closest('.edit-overlay')) {
+            if (opener) {
                 openModal(opener.dataset.cardOpen);
             }
         });
@@ -1552,88 +1467,8 @@
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (!urlModal.classList.contains('hidden')) closeUrlModal();
-                else if (!modal.classList.contains('hidden')) closeModal();
+                if (!modal.classList.contains('hidden')) closeModal();
             }
-        });
-
-        /* =========================================================================
-           EDIT IMAGES MODE (UPLOAD LOCAL FILE OR PASTE URL)
-           ========================================================================= */
-        const editBtn = document.getElementById('toggle-edit-images');
-        const editLabel = document.getElementById('edit-images-label');
-        const resetBtn = document.getElementById('reset-images-btn');
-        const fileInput = document.getElementById('image-file-input');
-        const urlModal = document.getElementById('url-modal');
-        const urlInput = document.getElementById('url-modal-input');
-        let pendingSlotKey = null;
-
-        editBtn.addEventListener('click', () => {
-            const on = document.body.classList.toggle('editing-images');
-            editLabel.textContent = on ? 'Done Editing' : 'Edit Images';
-            resetBtn.classList.toggle('hidden', !on);
-        });
-
-        resetBtn.addEventListener('click', () => {
-            customImages = {};
-            try { localStorage.removeItem(STORAGE_KEY_IMAGES); } catch (e) {}
-            applyAllImages();
-            showToast('Reset to default artwork');
-        });
-
-        document.getElementById('quick-portrait-swap').addEventListener('click', () => triggerFileUpload('hero_portrait'));
-        document.getElementById('modal-upload-active').addEventListener('click', () => {
-            if (currentModalProject) triggerFileUpload(`${currentModalProject.id}_${currentModalSubKey}`);
-        });
-        document.getElementById('modal-url-active').addEventListener('click', () => {
-            if (currentModalProject) openUrlModal(`${currentModalProject.id}_${currentModalSubKey}`);
-        });
-
-        document.body.addEventListener('click', (e) => {
-            const uploadBtn = e.target.closest('[data-edit-slot]');
-            if (uploadBtn) triggerFileUpload(uploadBtn.dataset.editSlot);
-            const urlBtn = e.target.closest('[data-url-slot]');
-            if (urlBtn) openUrlModal(urlBtn.dataset.urlSlot);
-        });
-
-        function triggerFileUpload(slotKey) {
-            pendingSlotKey = slotKey;
-            fileInput.value = '';
-            fileInput.click();
-        }
-
-        fileInput.addEventListener('change', () => {
-            const file = fileInput.files && fileInput.files[0];
-            if (!file || !pendingSlotKey) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                saveCustomImage(pendingSlotKey, reader.result);
-                showToast('Image updated');
-            };
-            reader.readAsDataURL(file);
-        });
-
-        function openUrlModal(slotKey) {
-            pendingSlotKey = slotKey;
-            urlInput.value = '';
-            urlModal.classList.remove('hidden');
-            urlModal.classList.add('flex');
-            urlInput.focus();
-        }
-
-        function closeUrlModal() {
-            urlModal.classList.add('hidden');
-            urlModal.classList.remove('flex');
-        }
-
-        document.getElementById('url-modal-cancel').addEventListener('click', closeUrlModal);
-        document.getElementById('url-modal-save').addEventListener('click', () => {
-            const val = urlInput.value.trim();
-            if (val && pendingSlotKey) {
-                saveCustomImage(pendingSlotKey, val);
-                showToast('Image URL saved');
-            }
-            closeUrlModal();
         });
 
         function applyAllImages() {

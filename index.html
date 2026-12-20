@@ -96,6 +96,12 @@
             width: 100%;
         }
 
+        /* Clickable earlier-credit rows */
+        .credit-row { transition: background-color 0.15s ease; }
+        .credit-row:hover { background-color: var(--surface-alt, rgba(255,255,255,0.03)); }
+        .credit-row .credit-arrow { opacity: 0; transition: opacity 0.15s ease; }
+        .credit-row:hover .credit-arrow { opacity: 1; }
+
         /* Thin yellow frame around project pictures */
         .img-frame {
             border: 1px solid var(--accent);
@@ -358,50 +364,50 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--border)]">
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Just Dance 4</td>
+                                <tr data-credit-open="justdance4" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Just Dance 4 <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2012</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer (Online)</td>
                                     <td class="py-3 px-4 text-muted">Ubisoft Paris / Reflections</td>
                                     <td class="py-3 px-5 text-right text-accent-hi">79/100</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Brooklyn Stories</td>
+                                <tr data-credit-open="brooklyn" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Brooklyn Stories <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2010&ndash;2011</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer</td>
                                     <td class="py-3 px-4 text-muted">Lexis Numérique / Namco Bandai</td>
                                     <td class="py-3 px-5 text-right text-muted">Canceled (VS)</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Ghost Recon</td>
+                                <tr data-credit-open="ghostrecon-preprod" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Ghost Recon <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2009&ndash;2010</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer / Scrum Master</td>
                                     <td class="py-3 px-4 text-muted">Ubisoft Paris</td>
                                     <td class="py-3 px-5 text-right text-muted">Pre-Prod</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">I Am Alive (Prototype)</td>
+                                <tr data-credit-open="iamalive" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">I Am Alive (Prototype) <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2008&ndash;2009</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer</td>
                                     <td class="py-3 px-4 text-muted">Darkworks / Ubisoft</td>
                                     <td class="py-3 px-5 text-right text-muted">Prototype</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Petz Rescue Ocean Patrol</td>
+                                <tr data-credit-open="petzrescue" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Petz Rescue Ocean Patrol <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2009</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
                                     <td class="py-3 px-4 text-muted">Magic Pockets / Ubisoft (DS)</td>
                                     <td class="py-3 px-5 text-right text-accent-hi">79%</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Babysitting Party</td>
+                                <tr data-credit-open="babysitting" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Babysitting Party <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2009</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
                                     <td class="py-3 px-4 text-muted">Visual Impact / Ubisoft (Wii)</td>
                                     <td class="py-3 px-5 text-right text-accent-hi">70%</td>
                                 </tr>
-                                <tr>
-                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Jake / Tim Power</td>
+                                <tr data-credit-open="jaketimpower" class="credit-row cursor-pointer">
+                                    <td class="py-3 px-5 font-sans font-medium text-sm text-ink">Jake / Tim Power <span class="credit-arrow text-accent-hi">&rarr;</span></td>
                                     <td class="py-3 px-4 text-muted">2009</td>
                                     <td class="py-3 px-4 text-muted">Associate Producer (Trainee)</td>
                                     <td class="py-3 px-4 text-muted">Magic Pockets / Ubisoft (DS)</td>
@@ -740,11 +746,11 @@
                             <span id="modal-role" class="text-ink text-right"></span>
                         </div>
                         <div class="flex justify-between gap-3 rule-b pb-2">
-                            <span class="text-muted uppercase">Year</span>
+                            <span id="modal-year-label" class="text-muted uppercase">Year</span>
                             <span id="modal-year" class="text-ink text-right"></span>
                         </div>
                         <div class="flex justify-between gap-3 rule-b pb-2">
-                            <span class="text-muted uppercase">Score</span>
+                            <span id="modal-score-label" class="text-muted uppercase">Score</span>
                             <span id="modal-score" class="text-accent-hi font-semibold text-right"></span>
                         </div>
                         <div class="flex justify-between gap-3 rule-b pb-2">
@@ -755,6 +761,7 @@
                             <div class="text-muted uppercase mb-1">Studios</div>
                             <div id="modal-studios" class="text-ink leading-relaxed"></div>
                         </div>
+                        <a id="modal-metacritic" href="#" target="_blank" rel="noopener" class="hidden pt-2 rule-t text-accent-hi uppercase tracking-wider hover:underline">Metacritic &nearr;</a>
                     </div>
                 </div>
             </div>
@@ -1411,20 +1418,85 @@
         let currentModalProject = null;
         let currentModalSubKey = 'cover';
 
+        /* =========================================================================
+           EARLIER CREDITS — SIMPLE PROJECT PAGES
+           images: up to 2 (file path or URL). Leave [] to show text only.
+           release: exact release date if known, e.g. "Oct 2, 2012".
+           metacritic: full Metacritic URL, or "" to hide the link.
+           ========================================================================= */
+        const EARLIER_CREDITS = [
+            { id: 'justdance4', title: 'Just Dance 4', role: 'Associate Producer (Online)', studios: 'Ubisoft Paris / Ubisoft Reflections', year: '2012', release: '2012', score: '79/100', platforms: '—', details: 'Associate Producer on the online features of Just Dance 4, working between Ubisoft Paris and Ubisoft Reflections.', images: [], metacritic: '' },
+            { id: 'brooklyn', title: 'Brooklyn Stories', role: 'Associate Producer', studios: 'Lexis Numérique / Namco Bandai', year: '2010–2011', release: 'Canceled', score: 'Canceled (VS)', scoreLabel: 'Status', platforms: '—', details: 'Associate Producer at Lexis Numérique on Brooklyn Stories for Namco Bandai. The project was canceled at vertical slice.', images: [], metacritic: '' },
+            { id: 'ghostrecon-preprod', title: 'Ghost Recon', role: 'Associate Producer / Scrum Master', studios: 'Ubisoft Paris', year: '2009–2010', release: 'Pre-production', score: 'Pre-Prod', scoreLabel: 'Status', platforms: '—', details: 'Associate Producer and Scrum Master on Ghost Recon pre-production at Ubisoft Paris.', images: [], metacritic: '' },
+            { id: 'iamalive', title: 'I Am Alive (Prototype)', role: 'Associate Producer', studios: 'Darkworks / Ubisoft', year: '2008–2009', release: 'Prototype', score: 'Prototype', scoreLabel: 'Status', platforms: '—', details: 'Associate Producer at Darkworks on the I Am Alive pre-production prototype for Ubisoft.', images: [], metacritic: '' },
+            { id: 'petzrescue', title: 'Petz Rescue Ocean Patrol', role: 'Associate Producer (Trainee)', studios: 'Magic Pockets / Ubisoft', year: '2009', release: '2009', score: '79%', platforms: 'Nintendo DS', details: 'Associate Producer (trainee) on Petz Rescue Ocean Patrol, developed by Magic Pockets for Ubisoft.', images: [], metacritic: '' },
+            { id: 'babysitting', title: 'Babysitting Party', role: 'Associate Producer (Trainee)', studios: 'Visual Impact / Ubisoft', year: '2009', release: '2009', score: '70%', platforms: 'Wii', details: 'Associate Producer (trainee) on Babysitting Party, developed by Visual Impact for Ubisoft.', images: [], metacritic: '' },
+            { id: 'jaketimpower', title: 'Jake / Tim Power', role: 'Associate Producer (Trainee)', studios: 'Magic Pockets / Ubisoft', year: '2009', release: '2009', score: '70%', platforms: 'Nintendo DS', details: 'Associate Producer (trainee) on Jake Power / Tim Power, developed by Magic Pockets for Ubisoft.', images: [], metacritic: '' }
+        ];
+
+        function setModalMeta(p) {
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-description').textContent = p.details;
+            document.getElementById('modal-role').textContent = p.role;
+            document.getElementById('modal-year-label').textContent = p.yearLabel || 'Year';
+            document.getElementById('modal-year').textContent = p.release;
+            document.getElementById('modal-score-label').textContent = p.scoreLabel || 'Score';
+            document.getElementById('modal-score').textContent = p.score;
+            document.getElementById('modal-platforms').textContent = p.platforms;
+            document.getElementById('modal-studios').textContent = p.studios;
+            const mc = document.getElementById('modal-metacritic');
+            if (p.metacritic) { mc.href = p.metacritic; mc.classList.remove('hidden'); mc.classList.add('block'); }
+            else { mc.classList.add('hidden'); mc.classList.remove('block'); }
+        }
+
+        function showModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openCredit(id) {
+            const c = EARLIER_CREDITS.find(x => x.id === id);
+            if (!c) return;
+            currentModalProject = null;
+            document.getElementById('modal-eyebrow').textContent = `${c.studios} · ${c.year}`;
+            setModalMeta(Object.assign({ yearLabel: 'Release' }, c));
+            const imgs = (c.images || []).slice(0, 2);
+            modalMainImg.parentElement.style.display = imgs.length ? '' : 'none';
+            modalThumbs.innerHTML = '';
+            modalThumbs.style.display = imgs.length > 1 ? '' : 'none';
+            modalThumbs.style.gridTemplateColumns = `repeat(${imgs.length}, minmax(0, 1fr))`;
+            const show = (i) => {
+                modalMainImg.src = imgs[i];
+                [...modalThumbs.children].forEach((b, j) => {
+                    b.className = `cursor-pointer border ${i === j ? 'border-[#FACC15]' : 'border-[var(--border)]'} bg-canvas overflow-hidden`;
+                });
+            };
+            imgs.forEach((src, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.innerHTML = `<div class="aspect-[16/10] w-full overflow-hidden"><img src="${src}" alt="${c.title}" class="w-full h-full object-cover"></div>`;
+                b.addEventListener('click', () => show(i));
+                modalThumbs.appendChild(b);
+            });
+            if (imgs.length) show(0);
+            showModal();
+        }
+
+        document.getElementById('archive-body').addEventListener('click', (e) => {
+            const row = e.target.closest('[data-credit-open]');
+            if (row) openCredit(row.dataset.creditOpen);
+        });
+
         function openModal(id) {
             const p = PROJECTS.find(x => x.id === id);
             if (!p) return;
+            modalMainImg.parentElement.style.display = '';
             currentModalProject = p;
             currentModalSubKey = 'cover';
 
             document.getElementById('modal-eyebrow').textContent = `${p.studioShort} · ${p.year}`;
-            document.getElementById('modal-title').textContent = p.title;
-            document.getElementById('modal-description').textContent = p.details;
-            document.getElementById('modal-role').textContent = p.role;
-            document.getElementById('modal-year').textContent = p.release;
-            document.getElementById('modal-score').textContent = p.score;
-            document.getElementById('modal-platforms').textContent = p.platforms;
-            document.getElementById('modal-studios').textContent = p.studios;
+            setModalMeta(p);
 
             renderModalGallery();
             modal.classList.remove('hidden');

@@ -691,10 +691,7 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <button id="copy-email-btn" type="button" class="px-5 py-3 rounded-[2px] bg-accent font-mono text-xs font-semibold tracking-wider hover:opacity-90 transition-opacity cursor-pointer">
-                        ledain.lionel@gmail.com
-                    </button>
-                    <a href="https://www.linkedin.com/in/lledain" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-[2px] rule bg-surface font-mono text-xs uppercase tracking-wider text-ink text-center hover:border-[#FACC15] transition-colors">
+                    <a href="https://www.linkedin.com/in/lledain" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-[2px] bg-accent font-mono text-xs font-semibold uppercase tracking-wider text-center hover:opacity-90 transition-opacity">
                         linkedin.com/in/lledain &nearr;
                     </a>
                     <a href="https://devlog.lionelledain.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-[2px] rule bg-surface font-mono text-xs uppercase tracking-wider text-ink text-center hover:border-[#FACC15] transition-colors">
@@ -1584,16 +1581,6 @@
             archiveSymbol.textContent = open ? '−' : '+';
         });
 
-        document.getElementById('copy-email-btn').addEventListener('click', () => {
-            const email = 'ledain.lionel@gmail.com';
-            const temp = document.createElement('input');
-            temp.value = email;
-            document.body.appendChild(temp);
-            temp.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(temp);
-            showToast('Copied: ' + email);
-        });
 
         const toast = document.getElementById('toast');
         let toastTimer = null;
